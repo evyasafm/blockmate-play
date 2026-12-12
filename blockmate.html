@@ -1260,8 +1260,14 @@
   // the ladder itself rates Medium or Hard. The per-level "careless ~N%
   // (Tag)" notes below predate this and describe random play only.
   //
-  // LOSE: difficulty tags are MEASURED, not hand-picked, with one method
-  // since 2026-09-27: thousands of simulated careless playthroughs —
+  // LOSE (Stuck), since 2026-12-12: the same, on its own ladder — random,
+  // no-clears, choker (leaves the remaining pieces the fewest places),
+  // planner — `node rate.js --lose`. Eight levels that "just don't clear a
+  // line" won outright were replaced by generate4.js --lose levels; level
+  // 241 stays first (the Stuck tutorial).
+  //
+  // Before that, for both modes: difficulty tags were MEASURED with one
+  // method since 2026-09-27: thousands of simulated careless playthroughs —
   // random piece order, random legal spot, no planning — reporting how
   // often careless play still wins (SURVIVE) or still stumbles into the
   // jam (LOSE). Easy >= 40%, Medium 20-40%, Hard < 20%. solver.js
@@ -1340,7 +1346,7 @@
       board: ['####.###', '..###.##', '#..##...', '....#.#.', '...##...', '....####', '###.####', '####.###'],
       pieces: ['quad_h', 'T_r270', 'bigL_r90', 'Z', 'sq2', 'S_r90']
     },
-    // ---- SURVIVE — BANK 2 (skill-ladder score 11–25) ----
+    // ---- SURVIVE — BANK 2 (skill-ladder score 10–25) ----
     {
       // Generated 2026-09-27 (generate.js). careless ~68% (Easy), minClears = 0, 5633 solutions.
       id: 121, mode: 'survive', name: 'Loose Fit', difficulty: 'Easy', solutions: 5633,
@@ -1354,18 +1360,18 @@
       pieces: ['T_r180', 'Z', 'corner']
     },
     {
+      // Generated. careless ~26% (Medium), minClears = 1, ONE solution.
+      id: 116, mode: 'survive', name: 'Twin Tees', difficulty: 'Easy', solutions: 1,
+      board: ['#.###...', '.#.#####', '..######', '###.##.#', '.###.##.', '##.#####', '#..#.###', '.#.####.'],
+      pieces: ['T', 'tri_v', 'T_r180']
+    },
+    {
       // Riddle: S and Z share one 2x3 pocket. The 3-bar clears row 5; against
       // the right edge only S can use the two holes above the cleared row. So
       // Z takes the pocket. careless ~25% (Medium), 1 solution.
       id: 270, mode: 'survive', name: 'Musical Chairs', difficulty: 'Easy', solutions: 1,
       board: ['#.###.##', '######.#', '.#...###', '.#...###', '.#####..', '###...##', '.#######', '###.###.'],
       pieces: ['S', 'Z', 'tri_h']
-    },
-    {
-      // Generated. careless ~26% (Medium), minClears = 1, ONE solution.
-      id: 116, mode: 'survive', name: 'Twin Tees', difficulty: 'Easy', solutions: 1,
-      board: ['#.###...', '.#.#####', '..######', '###.##.#', '.###.##.', '##.#####', '#..#.###', '.#.####.'],
-      pieces: ['T', 'tri_v', 'T_r180']
     },
     {
       // Generated 2026-09-27 (generate.js). careless ~55% (Easy), minClears = 0, 2 solutions.
@@ -1415,7 +1421,7 @@
       board: ['##.##.##', '##.#####', '#######.', '######.#', '######.#', '.#######', '###..###', '#.######'],
       pieces: ['dom_v', 'rect_h', 'rect_h', 'J']
     },
-    // ---- SURVIVE — BANK 3 (skill-ladder score 21–39) ----
+    // ---- SURVIVE — BANK 3 (skill-ladder score 21–38) ----
     {
       // careless ~45% (Easy), verified minClears = 2.
       id: 110, mode: 'survive', name: 'Endgame', difficulty: 'Easy', solutions: 36166,
@@ -1431,6 +1437,13 @@
       pieces: ['Lsmall', 'Jsmall', 'dom_v']
     },
     {
+      // Generated. careless ~26% (Medium), minClears = 1, ONE solution, only
+      // 17 empty cells — the tightest board in the bank.
+      id: 117, mode: 'survive', name: 'Tight Squeeze', difficulty: 'Easy', solutions: 1,
+      board: ['####.###', '#.######', '.#.###.#', '###.####', '#####...', '##.#####', '.#..#.##', '####...#'],
+      pieces: ['dom_v', 'Jsmall', 'Z']
+    },
+    {
       // Riddle: 10 holes, 23 cells of pieces. The 2-cell diagonal fits in two
       // places; one completes two rows AND two columns at once. careless ~5%
       // (Hard), 1 solution.
@@ -1440,7 +1453,7 @@
     },
     {
       // Generated 2026-09-27 (generate.js). careless ~31% (Medium), minClears = 1, 27 solutions.
-      id: 125, mode: 'survive', name: 'Slipstream', difficulty: 'Easy', solutions: 27,
+      id: 125, mode: 'survive', name: 'Slipstream', difficulty: 'Medium', solutions: 27,
       board: ['.#...#.#', '.#.#....', '##.#..#.', '....#.#.', '##..##.#', '#.###.#.', '.#...#..', '#..#.#.#'],
       pieces: ['Lsmall', 'diag3', 'sq2', 'bigL', 'sq2']
     },
@@ -1449,19 +1462,6 @@
       id: 157, mode: 'survive', name: 'Sidestep', difficulty: 'Medium', solutions: 1,
       board: ['####.###', '.#.##.##', '#.....#.', '..####..', '...####.', '...##.#.', '##..##..', '####.#..'],
       pieces: ['pentT_r180', 'L', 'Z_r90']
-    },
-    {
-      // Generated. careless ~26% (Medium), minClears = 1, ONE solution, only
-      // 17 empty cells — the tightest board in the bank.
-      id: 117, mode: 'survive', name: 'Tight Squeeze', difficulty: 'Medium', solutions: 1,
-      board: ['####.###', '#.######', '.#.###.#', '###.####', '#####...', '##.#####', '.#..#.##', '####...#'],
-      pieces: ['dom_v', 'Jsmall', 'Z']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~26% (Medium), minClears = 1, 1 solution (1 way up to the last piece).
-      id: 142, mode: 'survive', name: 'Trick Shot', difficulty: 'Medium', solutions: 1,
-      board: ['#....#.#', '.#####.#', '..#..###', '.....###', '.#...#..', '##.#..#.', '.#.#...#', '#...#...'],
-      pieces: ['pentT_r270', 'rect_v', 'J_r180']
     },
     {
       // Generated 2026-09-27 (generate.js). careless ~0% (Hard), minClears = 2, 166 solutions.
@@ -1476,24 +1476,30 @@
       pieces: ['rect_h', 'tri_h', 'pentT_r270']
     },
     {
+      // Generated generate3.js 2026-10-05. careless ~26% (Medium), minClears = 1, 1 solution (1 way up to the last piece).
+      id: 142, mode: 'survive', name: 'Trick Shot', difficulty: 'Medium', solutions: 1,
+      board: ['#....#.#', '.#####.#', '..#..###', '.....###', '.#...#..', '##.#..#.', '.#.#...#', '#...#...'],
+      pieces: ['pentT_r270', 'rect_v', 'J_r180']
+    },
+    {
       // Generated generate3.js 2026-10-05. careless ~13% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
       id: 148, mode: 'survive', name: 'Tumbler', difficulty: 'Medium', solutions: 1,
       board: ['...#..#.', '.#..###.', '.#.####.', '#..#.###', '#.#.####', '.#.##...', '#######.', '.####...'],
       pieces: ['corner', 'sq2', 'L_r90']
     },
-    // ---- SURVIVE — BANK 4 (skill-ladder score 35–49) ----
-    {
-      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 0, 1109 solutions.
-      id: 131, mode: 'survive', name: 'Cold Snap', difficulty: 'Medium', solutions: 1109,
-      board: ['....#.#.', '...#..#.', '#.#.....', '#.#..#..', '####.#..', '...##.#.', '##...#.#', '...##...'],
-      pieces: ['bigL_r270', 'diag3_r90', 'T_r180', 'Lsmall', 'Lsmall', 'pent_v']
-    },
+    // ---- SURVIVE — BANK 4 (skill-ladder score 35–48) ----
     {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 7%, clear-taker 0%,
       // space-keeper 100%, planner 100% → score 39. 47 solutions. The line clear on offer at the start is the trap: taking it loses.
       id: 303, mode: 'survive', name: 'Backfire', difficulty: 'Medium', solutions: 47,
       board: ['#######.', '######..', '#######.', '#..###..', '..#####.', '...#####', '......##', '....####'],
       pieces: ['rect_v', 'quad_h', 'sq3', 'Z_r90']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 0, 1109 solutions.
+      id: 131, mode: 'survive', name: 'Cold Snap', difficulty: 'Medium', solutions: 1109,
+      board: ['....#.#.', '...#..#.', '#.#.....', '#.#..#..', '####.#..', '...##.#.', '##...#.#', '...##...'],
+      pieces: ['bigL_r270', 'diag3_r90', 'T_r180', 'Lsmall', 'Lsmall', 'pent_v']
     },
     {
       // careless ~32% (Medium), verified minClears = 1.
@@ -1509,12 +1515,6 @@
       pieces: ['L_r90', 'bigL_r90', 'pent_h', 'Z', 'rect_h']
     },
     {
-      // Generated 2026-09-27 (generate.js). careless ~1% (Hard), minClears = 1, 141 solutions.
-      id: 137, mode: 'survive', name: 'Bottleneck', difficulty: 'Medium', solutions: 141,
-      board: ['#..####.', '###.####', '##.#.#.#', '.####..#', '.#.##.#.', '#.##..#.', '##..####', '.#....#.'],
-      pieces: ['Lsmall', 'pentT_r180', 'dot', 'T', 'dom_v']
-    },
-    {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 3%, clear-taker 62%,
       // space-keeper 64%, planner 63% → score 43. 30 solutions.
       id: 302, mode: 'survive', name: 'Detour', difficulty: 'Medium', solutions: 30,
@@ -1522,45 +1522,10 @@
       pieces: ['L_r270', 'bigL_r270', 'rect_v', 'J_r180', 'bigL']
     },
     {
-      // Generated generate3.js 2026-10-05. careless ~6% (Hard), minClears = 1, 2 solutions (1 way up to the last piece).
-      id: 149, mode: 'survive', name: 'Catch-22', difficulty: 'Medium', solutions: 2,
-      board: ['..#####.', '#..#.##.', '##..##..', '#.###.#.', '.##.#..#', '....#.#.', '#.....#.', '.#.#####'],
-      pieces: ['diag3_r90', 'S', 'bigL_r180']
-    },
-    {
-      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 4%, clear-taker 23%,
-      // space-keeper 51%, planner 100% → score 48. 14 solutions.
-      id: 305, mode: 'survive', name: 'Patience', difficulty: 'Medium', solutions: 14,
-      board: ['.....###', '..######', '.#######', '.#######', '##..####', '#....###', '##......', '##..##..'],
-      pieces: ['bigL_r180', 'pent_h', 'pentT_r90', 'pentT']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~4% (Hard), minClears = 1, 4 solutions.
-      id: 138, mode: 'survive', name: 'Last Light', difficulty: 'Medium', solutions: 4,
-      board: ['.#.....#', '.#.##.#.', '.#######', '####.#.#', '.####..#', '.#.##...', '##....##', '#.#.#.#.'],
-      pieces: ['tri_v', 'pentT_r180', 'sq2', 'bigL', 'dom_h']
-    },
-    {
-      // Riddle: The logo's king as a hole. The T must take the crown, the big
-      // square the body, the bars the shoulders and the base. Every other T
-      // or square spot is a trap. careless ~29% (Medium), 1 solution.
-      id: 277, mode: 'survive', name: 'Blockmate', difficulty: 'Medium', solutions: 1,
-      board: ['#.#.#...', '##...##.', '.##.###.', '#.....#.', '##...##.', '##...##.', '##...##.', '#.....#.'],
-      pieces: ['T_r180', 'pent_h', 'pent_h', 'sq3']
-    },
-    // ---- SURVIVE — BANK 5 (skill-ladder score 49–70) ----
-    {
-      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 5%, clear-taker 0%,
-      // space-keeper 66%, planner 100% → score 50. 2 solutions. The line clear on offer at the start is the trap: taking it loses.
-      id: 304, mode: 'survive', name: 'Decoy', difficulty: 'Medium', solutions: 2,
-      board: ['####....', '#####...', '###.#...', '##......', '####....', '.....###', '#....###', '#..#####'],
-      pieces: ['sq3', 'quad_v', 'sq3', 'bigL_r180']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~3% (Hard), minClears = 2, 4 solutions (1 way up to the last piece).
-      id: 147, mode: 'survive', name: 'Switchback', difficulty: 'Medium', solutions: 4,
-      board: ['.##...##', '.##.####', '#.#####.', '###.#..#', '.#..#..#', '#...##.#', '#.####.#', '.##.####'],
-      pieces: ['Lsmall', 'pentT_r270', 'S']
+      // Generated 2026-09-27 (generate.js). careless ~1% (Hard), minClears = 1, 141 solutions.
+      id: 137, mode: 'survive', name: 'Bottleneck', difficulty: 'Medium', solutions: 141,
+      board: ['#..####.', '###.####', '##.#.#.#', '.####..#', '.#.##.#.', '#.##..#.', '##..####', '.#....#.'],
+      pieces: ['Lsmall', 'pentT_r180', 'dot', 'T', 'dom_v']
     },
     {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 5%, clear-taker 60%,
@@ -1570,11 +1535,59 @@
       pieces: ['J', 'rect_h', 'Z', 'Jsmall', 'rect_h']
     },
     {
+      // Generated generate3.js 2026-10-05. careless ~6% (Hard), minClears = 1, 2 solutions (1 way up to the last piece).
+      id: 149, mode: 'survive', name: 'Catch-22', difficulty: 'Medium', solutions: 2,
+      board: ['..#####.', '#..#.##.', '##..##..', '#.###.#.', '.##.#..#', '....#.#.', '#.....#.', '.#.#####'],
+      pieces: ['diag3_r90', 'S', 'bigL_r180']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~4% (Hard), minClears = 1, 4 solutions.
+      id: 138, mode: 'survive', name: 'Last Light', difficulty: 'Medium', solutions: 4,
+      board: ['.#.....#', '.#.##.#.', '.#######', '####.#.#', '.####..#', '.#.##...', '##....##', '#.#.#.#.'],
+      pieces: ['tri_v', 'pentT_r180', 'sq2', 'bigL', 'dom_h']
+    },
+    {
+      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 4%, clear-taker 23%,
+      // space-keeper 51%, planner 100% → score 48. 14 solutions.
+      id: 305, mode: 'survive', name: 'Patience', difficulty: 'Medium', solutions: 14,
+      board: ['.....###', '..######', '.#######', '.#######', '##..####', '#....###', '##......', '##..##..'],
+      pieces: ['bigL_r180', 'pent_h', 'pentT_r90', 'pentT']
+    },
+    // ---- SURVIVE — BANK 5 (skill-ladder score 48–69) ----
+    {
+      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 5%, clear-taker 0%,
+      // space-keeper 66%, planner 100% → score 50. 2 solutions. The line clear on offer at the start is the trap: taking it loses.
+      id: 304, mode: 'survive', name: 'Decoy', difficulty: 'Medium', solutions: 2,
+      board: ['####....', '#####...', '###.#...', '##......', '####....', '.....###', '#....###', '#..#####'],
+      pieces: ['sq3', 'quad_v', 'sq3', 'bigL_r180']
+    },
+    {
+      // Riddle: The logo's king as a hole. The T must take the crown, the big
+      // square the body, the bars the shoulders and the base. Every other T
+      // or square spot is a trap. careless ~29% (Medium), 1 solution.
+      id: 277, mode: 'survive', name: 'Blockmate', difficulty: 'Medium', solutions: 1,
+      board: ['#.#.#...', '##...##.', '.##.###.', '#.....#.', '##...##.', '##...##.', '##...##.', '#.....#.'],
+      pieces: ['T_r180', 'pent_h', 'pent_h', 'sq3']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~3% (Hard), minClears = 2, 4 solutions (1 way up to the last piece).
+      id: 147, mode: 'survive', name: 'Switchback', difficulty: 'Medium', solutions: 4,
+      board: ['.##...##', '.##.####', '#.#####.', '###.#..#', '.#..#..#', '#...##.#', '#.####.#', '.##.####'],
+      pieces: ['Lsmall', 'pentT_r270', 'S']
+    },
+    {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 11%, clear-taker 47%,
       // space-keeper 51%, planner 51% → score 54. 4 solutions.
       id: 307, mode: 'survive', name: 'Crosswind', difficulty: 'Medium', solutions: 4,
       board: ['#####..#', '###...##', '###...##', '###...##', '...#####', '#...####', '#..###..', '####...#'],
       pieces: ['T_r90', 'Z_r90', 'pentT_r180', 'bigL_r270']
+    },
+    {
+      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 3%, clear-taker 18%,
+      // space-keeper 52%, planner 84% → score 54. 22 solutions.
+      id: 308, mode: 'survive', name: 'Double Take', difficulty: 'Medium', solutions: 22,
+      board: ['#######.', '#######.', '..####..', '.#...#..', '.....##.', '##...###', '##.##.##', '#####.##'],
+      pieces: ['quad_h', 'pent_h', 'T_r90', 'quad_h', 'bigL']
     },
     {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 15%, clear-taker 37%,
@@ -1584,11 +1597,11 @@
       pieces: ['Z', 'Z', 'J', 'diag3', 'pentT_r270']
     },
     {
-      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 3%, clear-taker 18%,
-      // space-keeper 52%, planner 84% → score 54. 22 solutions.
-      id: 308, mode: 'survive', name: 'Double Take', difficulty: 'Medium', solutions: 22,
-      board: ['#######.', '#######.', '..####..', '.#...#..', '.....##.', '##...###', '##.##.##', '#####.##'],
-      pieces: ['quad_h', 'pent_h', 'T_r90', 'quad_h', 'bigL']
+      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 4%, clear-taker 41%,
+      // space-keeper 0%, planner 0% → score 87. 9 solutions.
+      id: 300, mode: 'survive', name: 'Cornerstone', difficulty: 'Hard', solutions: 9,
+      board: ['####...#', '#####..#', '##.####.', '.#..####', '....####', '##...###', '#...####', '#..#####'],
+      pieces: ['Z_r90', 'T_r180', 'bigL_r270', 'J_r180']
     },
     {
       // Generated generate3.js 2026-10-05. careless ~5% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
@@ -1603,19 +1616,13 @@
       pieces: ['bigL', 'diag3_r90', 'Lsmall_r180']
     },
     {
-      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 9%, clear-taker 31%,
-      // space-keeper 34%, planner 34% → score 69. 2 solutions.
-      id: 289, mode: 'survive', name: 'Overhang', difficulty: 'Hard', solutions: 2,
-      board: ['#.######', '#....###', '....####', '..####..', '.#####..', '.#####.#', '###....#', '####.#.#'],
-      pieces: ['L', 'bigL_r270', 'pentT_r180', 'L']
+      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 0%, clear-taker 38%,
+      // space-keeper 25%, planner 0% → score 81. 2 solutions.
+      id: 294, mode: 'survive', name: 'Undercut', difficulty: 'Hard', solutions: 2,
+      board: ['###....#', '####...#', '#####.##', '###.#...', '###.##..', '##...#.#', '.....###', '.....###'],
+      pieces: ['sq3', 'diag3', 'sq3', 'Jsmall']
     },
-    {
-      // careless ~7% (Hard), verified minClears = 0.
-      id: 103, mode: 'survive', name: 'Dead Center', difficulty: 'Hard', solutions: 41,
-      board: ['######.#', '##.#.###', '##...##.', '##..#.##', '##.....#', '.#......', '#.###...', '###.##..'],
-      pieces: ['pentT_r180', 'J_r270', 'pentT_r270', 'tri_h', 'Z']
-    },
-    // ---- SURVIVE — BANK 6 (skill-ladder score 70–82) ----
+    // ---- SURVIVE — BANK 6 (skill-ladder score 67–81) ----
     {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 4%, clear-taker 0%,
       // space-keeper 0%, planner 100% → score 70. 11 solutions. The line clear on offer at the start is the trap: taking it loses.
@@ -1624,11 +1631,24 @@
       pieces: ['bigL', 'sq3', 'rect_v', 'T']
     },
     {
+      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 9%, clear-taker 31%,
+      // space-keeper 34%, planner 34% → score 69. 2 solutions.
+      id: 289, mode: 'survive', name: 'Overhang', difficulty: 'Hard', solutions: 2,
+      board: ['#.######', '#....###', '....####', '..####..', '.#####..', '.#####.#', '###....#', '####.#.#'],
+      pieces: ['L', 'bigL_r270', 'pentT_r180', 'L']
+    },
+    {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 1%, clear-taker 33%,
       // space-keeper 37%, planner 30% → score 70. 10 solutions.
       id: 290, mode: 'survive', name: 'Pressure Plate', difficulty: 'Hard', solutions: 10,
       board: ['####.###', '####..##', '####....', '####....', '###.#...', '#.#.##.#', '#...#.##', '.......#'],
       pieces: ['sq3', 'sq3', 'dom_v', 'bigL_r180']
+    },
+    {
+      // careless ~7% (Hard), verified minClears = 0.
+      id: 103, mode: 'survive', name: 'Dead Center', difficulty: 'Hard', solutions: 41,
+      board: ['######.#', '##.#.###', '##...##.', '##..#.##', '##.....#', '.#......', '#.###...', '###.##..'],
+      pieces: ['pentT_r180', 'J_r270', 'pentT_r270', 'tri_h', 'Z']
     },
     {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 3%, clear-taker 1%,
@@ -1653,6 +1673,12 @@
       pieces: ['Lsmall_r180', 'pentT', 'diag3']
     },
     {
+      // Generated generate3.js 2026-10-05. careless ~1% (Hard), minClears = 1, 2 solutions (1 way up to the last piece).
+      id: 145, mode: 'survive', name: 'Hinge Pin', difficulty: 'Hard', solutions: 2,
+      board: ['...##...', '####..#.', '#...###.', '.####..#', '#...##..', '###...##', '#####...', '#..#.###'],
+      pieces: ['dom_h', 'S_r90', 'Lsmall']
+    },
+    {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 0%, clear-taker 5%,
       // space-keeper 33%, planner 36% → score 78. 8 solutions.
       id: 296, mode: 'survive', name: 'Blind Corner', difficulty: 'Hard', solutions: 8,
@@ -1660,31 +1686,18 @@
       pieces: ['S', 'sq3', 'Jsmall', 'pentT_r270', 'pentT_r90']
     },
     {
-      // Generated generate3.js 2026-10-05. careless ~1% (Hard), minClears = 1, 2 solutions (1 way up to the last piece).
-      id: 145, mode: 'survive', name: 'Hinge Pin', difficulty: 'Hard', solutions: 2,
-      board: ['...##...', '####..#.', '#...###.', '.####..#', '#...##..', '###...##', '#####...', '#..#.###'],
-      pieces: ['dom_h', 'S_r90', 'Lsmall']
-    },
-    {
       // Generated 2026-09-27 (generate.js). careless ~3% (Hard), minClears = 1, 35 solutions.
       id: 140, mode: 'survive', name: 'Ironclad', difficulty: 'Hard', solutions: 35,
       board: ['#.##.##.', '#....#..', '.####..#', '#.....#.', '.#####..', '#.#.#.#.', '##..#..#', '#.......'],
       pieces: ['dom_v', 'J', 'L', 'sq2', 'Z_r90', 'bigL_r270']
     },
-    {
-      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 0%, clear-taker 38%,
-      // space-keeper 25%, planner 0% → score 81. 2 solutions.
-      id: 294, mode: 'survive', name: 'Undercut', difficulty: 'Hard', solutions: 2,
-      board: ['###....#', '####...#', '#####.##', '###.#...', '###.##..', '##...#.#', '.....###', '.....###'],
-      pieces: ['sq3', 'diag3', 'sq3', 'Jsmall']
-    },
+    // ---- SURVIVE — BANK 7 (skill-ladder score 79–97) ----
     {
       // Generated 2026-09-27 (generate.js). careless ~0% (Hard), minClears = 2, 21 solutions.
       id: 136, mode: 'survive', name: 'Pinch', difficulty: 'Hard', solutions: 21,
       board: ['#.#.##..', '.##.....', '##...###', '..#.###.', '...####.', '...####.', '##.#.#.#', '#..#.###'],
       pieces: ['bigL_r270', 'Lsmall', 'Lsmall_r180', 'bigL_r90', 'T_r90']
     },
-    // ---- SURVIVE — BANK 7 (skill-ladder score 82–100) ----
     {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 1%, clear-taker 6%,
       // space-keeper 23%, planner 33% → score 82. 12 solutions.
@@ -1707,13 +1720,6 @@
       pieces: ['rect_h', 'sq3', 'rect_v', 'bigL_r180']
     },
     {
-      // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 4%, clear-taker 41%,
-      // space-keeper 0%, planner 0% → score 87. 9 solutions.
-      id: 300, mode: 'survive', name: 'Cornerstone', difficulty: 'Hard', solutions: 9,
-      board: ['####...#', '#####..#', '##.####.', '.#..####', '....####', '##...###', '#...####', '#..#####'],
-      pieces: ['Z_r90', 'T_r180', 'bigL_r270', 'J_r180']
-    },
-    {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 1%, clear-taker 10%,
       // space-keeper 15%, planner 17% → score 87. 1 solution.
       id: 298, mode: 'survive', name: 'Powder Keg', difficulty: 'Hard', solutions: 1,
@@ -1721,17 +1727,17 @@
       pieces: ['T_r270', 'pentT_r180', 'bigL_r270', 'pentT_r180', 'bigL_r270']
     },
     {
+      // Generated 2026-09-27 (generate.js). careless ~1% (Hard), minClears = 4, 104 solutions.
+      id: 134, mode: 'survive', name: 'Flashpoint', difficulty: 'Hard', solutions: 104,
+      board: ['##..####', '#.##.###', '.#####.#', '###.##..', '.#..#..#', '#.##..##', '####.###', '###.#.##'],
+      pieces: ['T_r270', 'pent_v', 'Z', 'Z_r90', 'pent_v', 'L_r90']
+    },
+    {
       // careless ~3% (Hard), verified minClears = 0, ONE solution — the
       // last level of the bank, and the hardest thing in the game.
       id: 101, mode: 'survive', name: 'No Mercy', difficulty: 'Hard', solutions: 1,
       board: ['####.#.#', '##.##..#', '..####..', '......##', '.....#.#', '.##..#.#', '###..#.#', '#.###...'],
       pieces: ['pentT_r180', 'S_r90', 'Lsmall_r180', 'J_r90', 'T_r90', 'J_r270']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~1% (Hard), minClears = 4, 104 solutions.
-      id: 134, mode: 'survive', name: 'Flashpoint', difficulty: 'Hard', solutions: 104,
-      board: ['##..####', '#.##.###', '.#####.#', '###.##..', '.#..#..#', '#.##..##', '####.###', '###.#.##'],
-      pieces: ['T_r270', 'pent_v', 'Z', 'Z_r90', 'pent_v', 'L_r90']
     },
     {
       // Generated 2026-12-12 (generate4.js), picked by the skill ladder: random 0%, clear-taker 6%,
@@ -1753,12 +1759,24 @@
       pieces: ['pentT', 'quad_v', 'corner']
     },
 
-    // ---- LOSE — BANK 1 (sorted easiest → hardest by measured careless-play rate; merge-levels.js) ----
+    // ---- LOSE — BANK 1 (Stuck skill-ladder score 5–22) ----
     {
       // Generated 2026-09-27 (generate.js). careless ~55% (Easy), minClears = 2, 4 solutions.
       id: 241, mode: 'lose', name: 'Dead Drop', difficulty: 'Easy', solutions: 4,
       board: ['#####.##', '.####.#.', '..##..##', '#.###.##', '#..#####', '###..#..', '######.#', '#####.##'],
       pieces: ['J', 'S_r90', 'diag3_r90']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~84% (Easy), minClears = 1, 13 solutions.
+      id: 214, mode: 'lose', name: 'Cul-de-sac', difficulty: 'Easy', solutions: 9,
+      board: ['#.######', '#..#####', '####.###', '#.####.#', '#...#.##', '....####', '#...#.##', '###...#.'],
+      pieces: ['Lsmall', 'J_r270', 'J_r180']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~33% (Medium), minClears = 1, 10 solutions.
+      id: 243, mode: 'lose', name: 'Backwater', difficulty: 'Easy', solutions: 10,
+      board: ['######.#', '#..##...', '###.#..#', '.#######', '####.#.#', '####....', '.###.###', '#####.##'],
+      pieces: ['corner', 'T_r90', 'diag2']
     },
     {
       // Generated 2026-09-27 (generate.js). careless ~46% (Easy), minClears = 2, 5 solutions.
@@ -1767,34 +1785,155 @@
       pieces: ['J_r270', 'T', 'diag3_r90', 'Lsmall']
     },
     {
+      // Generated 2026-09-27 (generate.js). careless ~81% (Easy), minClears = 1, 39 solutions.
+      id: 213, mode: 'lose', name: 'Sinkhole', difficulty: 'Easy', solutions: 31,
+      board: ['.#.####.', '######.#', '#.###...', '###.#..#', '#..#####', '.#####..', '#.####.#', '#..#.###'],
+      pieces: ['dom_h', 'tri_h', 'tri_h', 'diag2']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~35% (Medium), minClears = 1, 17 solutions.
+      id: 223, mode: 'lose', name: 'Tar Pit', difficulty: 'Easy', solutions: 14,
+      board: ['.#####.#', '##.####.', '#.##..##', '....####', '#.###..#', '####...#', '#####..#', '##.#.###'],
+      pieces: ['tri_h', 'diag2_r90', 'S']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 2, 284 solutions.
+      id: 224, mode: 'lose', name: 'Roadblock', difficulty: 'Easy', solutions: 279,
+      board: ['##.####.', '#######.', '#.####..', '..######', '#...#.##', '#.###..#', '##.####.', '###...##'],
+      pieces: ['dot', 'Z', 'dom_h', 'Z']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 1, 41 solutions.
+      id: 226, mode: 'lose', name: 'Tourniquet', difficulty: 'Easy', solutions: 40,
+      board: ['####.##.', '###..###', '###..###', '.#.####.', '##.####.', '##...#.#', '##.#####', '#.###.##'],
+      pieces: ['dom_h', 'bigL_r180', 'dot']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~28% (Medium), minClears = 1, 5 solutions (2 ways up to the last piece).
+      id: 252, mode: 'lose', name: 'Shut Door', difficulty: 'Easy', solutions: 5,
+      board: ['##.#####', '##.####.', '##.##.##', '.####..#', '....###.', '.#.##.##', '##.####.', '.#.#.#.#'],
+      pieces: ['L_r90', 'Lsmall_r180', 'diag3_r90']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~35% (Medium), minClears = 2, 17 solutions.
+      id: 228, mode: 'lose', name: 'Bear Trap', difficulty: 'Easy', solutions: 7,
+      board: ['######..', '##.####.', '######.#', '.#######', '.##...##', '.#.##...', '..##.###', '#.#.#..#'],
+      pieces: ['dom_h', 'S_r90', 'S_r90', 'J_r270']
+    },
+    // ---- LOSE — BANK 2 (Stuck skill-ladder score 23–32) ----
+    {
+      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 1, 4 solutions.
+      id: 225, mode: 'lose', name: 'Lockjaw', difficulty: 'Easy', solutions: 2,
+      board: ['#.##...#', '.##..###', '##.#####', '###.##.#', '#..##...', '##.##..#', '##..####', '##.####.'],
+      pieces: ['Jsmall', 'L_r180', 'Z_r90']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~9% (Hard), minClears = 0, 2 solutions (1 way up to the last piece).
+      id: 255, mode: 'lose', name: 'Spyhole', difficulty: 'Easy', solutions: 2,
+      board: ['.######.', '.#####.#', '#####.##', '###.##.#', '.#.#.#..', '###..##.', '##.#..##', '#.####.#'],
+      pieces: ['L', 'diag3', 'dom_h']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 0, 11 solutions.
+      id: 222, mode: 'lose', name: 'Choke Point', difficulty: 'Easy', solutions: 9,
+      board: ['##.#####', '#.#.##.#', '#.#..###', '.#.#####', '#..#....', '###..###', '.###..##', '#####.##'],
+      pieces: ['dom_v', 'tri_v', 'dom_v']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~28% (Medium), minClears = 1, 8 solutions.
+      id: 227, mode: 'lose', name: 'Standstill', difficulty: 'Easy', solutions: 14,
+      board: ['..###.##', '.#######', '##..####', '.####...', '#######.', '##.##..#', '#.#...##', '###.#..#'],
+      pieces: ['tri_h', 'dom_h', 'S']
+    },
+    {
       // Generated generate3.js 2026-10-05. careless ~36% (Medium), minClears = 1, 3 solutions (2 ways up to the last piece).
-      id: 249, mode: 'lose', name: 'Three Nails', difficulty: 'Medium', solutions: 3,
+      id: 249, mode: 'lose', name: 'Three Nails', difficulty: 'Easy', solutions: 3,
       board: ['#.##.###', '##.##.##', '#.....##', '###.####', '###.##.#', '#.###...', '###.###.', '.#####.#'],
       pieces: ['L_r90', 'J_r270', 'J_r180']
     },
     {
-      // Generated 2026-09-27 (generate.js). careless ~35% (Medium), minClears = 1, 36 solutions.
-      id: 244, mode: 'lose', name: 'Blind Alley', difficulty: 'Medium', solutions: 36,
-      board: ['#.##.#.#', '###....#', '####...#', '#######.', '#.###.##', '.#.#.#..', '##.##.##', '#.######'],
-      pieces: ['dom_h', 'Lsmall', 'Jsmall', 'T']
+      // Generated 2026-09-27 (generate.js). careless ~4% (Hard), minClears = 1, 10 solutions.
+      id: 246, mode: 'lose', name: 'Rigor', difficulty: 'Easy', solutions: 10,
+      board: ['#.##.##.', '##.####.', '.#.####.', '#.####.#', '####..#.', '#...####', '.######.', '#.##.###'],
+      pieces: ['diag3', 'dom_h', 'dom_h', 'dom_v']
     },
     {
-      // Generated 2026-09-27 (generate.js). careless ~84% (Easy), minClears = 1, 13 solutions.
-      id: 214, mode: 'lose', name: 'Cul-de-sac', difficulty: 'Medium', solutions: 9,
-      board: ['#.######', '#..#####', '####.###', '#.####.#', '#...#.##', '....####', '#...#.##', '###...#.'],
-      pieces: ['Lsmall', 'J_r270', 'J_r180']
+      // Generated 2026-09-27 (generate.js). careless ~34% (Medium), minClears = 2, 1 solution.
+      id: 220, mode: 'lose', name: 'Fault Line', difficulty: 'Easy', solutions: 2,
+      board: ['##..##.#', '##.#####', '...#####', '#.###.##', '####.#.#', '..####..', '#.##.###', '##.##.##'],
+      pieces: ['T', 'diag3', 'bigL_r90']
     },
     {
-      // Generated 2026-09-27 (generate.js). careless ~33% (Medium), minClears = 1, 10 solutions.
-      id: 243, mode: 'lose', name: 'Backwater', difficulty: 'Medium', solutions: 10,
-      board: ['######.#', '#..##...', '###.#..#', '.#######', '####.#.#', '####....', '.###.###', '#####.##'],
-      pieces: ['corner', 'T_r90', 'diag2']
+      // Riddle: The T has two homes. Don't place it: plug both doors with the
+      // domino and the small L, which each have tempting dumps. careless ~7%
+      // (Hard), 3 solutions.
+      id: 281, mode: 'lose', name: 'Two Doors', difficulty: 'Easy', solutions: 3,
+      board: ['####.#..', '#...####', '##.#.###', '.######.', '.#.####.', '####...#', '..###.##', '#.###.##'],
+      pieces: ['T', 'dom_v', 'Lsmall_r180']
     },
     {
-      // Generated generate3.js 2026-10-05. careless ~30% (Medium), minClears = 0, 2 solutions (2 ways up to the last piece).
-      id: 250, mode: 'lose', name: 'Cornered', difficulty: 'Medium', solutions: 2,
-      board: ['.#.##..#', '.#######', '###.####', '###..#.#', '###..###', '...#.##.', '##..##..', '#.#.####'],
-      pieces: ['Lsmall', 'corner', 'L_r180']
+      // Riddle: A seven-cell corridor with two roots under it; the T can
+      // stand on either. The 4-bar must cover both stems at once — only its
+      // two middle positions do. careless ~17% (Hard), 2 solutions.
+      id: 282, mode: 'lose', name: 'Roots', difficulty: 'Medium', solutions: 2,
+      board: ['####.##.', '###.####', '.......#', '#.###.##', '###.###.', '#.#####.', '.######.', '##.###.#'],
+      pieces: ['quad_h', 'T', 'tri_v']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~10% (Hard), minClears = 1, 2 solutions.
+      id: 247, mode: 'lose', name: 'Under Lock', difficulty: 'Medium', solutions: 2,
+      board: ['#.#.#.##', '..#..###', '####.##.', '##.###.#', '######.#', '#...###.', '.###.###', '##..###.'],
+      pieces: ['diag2', 'Jsmall', 'S_r90']
+    },
+    // ---- LOSE — BANK 3 (Stuck skill-ladder score 32–42) ----
+    {
+      // Generated generate3.js 2026-10-05. careless ~15% (Hard), minClears = 1, 4 solutions (2 ways up to the last piece).
+      id: 267, mode: 'lose', name: 'Checkmate', difficulty: 'Medium', solutions: 4,
+      board: ['.##.##..', '...#.#.#', '#.######', '..#####.', '######.#', '#.#.#.##', '####.###', '######..'],
+      pieces: ['J_r90', 'Jsmall', 'T']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~13% (Hard), minClears = 0, 35 solutions.
+      id: 231, mode: 'lose', name: 'Brick Wall', difficulty: 'Medium', solutions: 33,
+      board: ['.####.##', '######.#', '####..#.', '####....', '..##.##.', '#..####.', '###.####', '#.##..#.'],
+      pieces: ['dot', 'dom_v', 'tri_h']
+    },
+    {
+      // Riddle: A checkerboard of holes: only diagonal pieces fit. The
+      // 3-diagonal has two staircases; one 2-diagonal on the main axis breaks
+      // both at once, the other goes to a corner. careless ~6% (Hard), 6
+      // solutions.
+      id: 285, mode: 'lose', name: 'Checkerboard', difficulty: 'Medium', solutions: 6,
+      board: ['.######.', '#.####.#', '##.#.###', '###.#.##', '##.#.###', '###.#.##', '#.####.#', '.######.'],
+      pieces: ['diag3', 'diag2_r90', 'diag2']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~2% (Hard), minClears = 1, 2 solutions (2 ways up to the last piece).
+      id: 263, mode: 'lose', name: 'Bind', difficulty: 'Medium', solutions: 2,
+      board: ['.#.###.#', '.#######', '#.#.#.##', '#####.##', '####.###', '###.#.##', '##.##...', '###.##..'],
+      pieces: ['dot', 'J_r270', 'diag3']
+    },
+    {
+      // naiveJamRate ~2% (Hard) on CHAMBER.
+      id: 202, mode: 'lose', name: 'The Vault', difficulty: 'Medium', solutions: 9,
+      board: CHAMBER, pieces: ['T', 'tri_v', 'diag2']
+    },
+    {
+      // naiveJamRate ~1% (Hard) on CHAMBER — careless play almost never
+      // stumbles into the jam; it takes a real plan.
+      id: 201, mode: 'lose', name: 'Hollow', difficulty: 'Medium', solutions: 2,
+      board: CHAMBER, pieces: ['tri_v', 'L', 'corner']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~7% (Hard), minClears = 2, 22 solutions.
+      id: 237, mode: 'lose', name: 'Deadfall', difficulty: 'Medium', solutions: 21,
+      board: ['.#.#.###', '#.####..', '##...###', '###..###', '#####...', '##.#.#.#', '.###.###', '.#####.#'],
+      pieces: ['sq2', 'dom_v', 'Z', 'T']
+    },
+    {
+      // naiveJamRate ~1% (Hard) on CHAMBER — 4 pieces.
+      id: 204, mode: 'lose', name: 'Sealed', difficulty: 'Medium', solutions: 87,
+      board: CHAMBER, pieces: ['tri_v', 'corner', 'L', 'dom_v']
     },
     {
       // Generated generate3.js 2026-10-05. careless ~28% (Medium), minClears = 2, 2 solutions (1 way up to the last piece).
@@ -1803,36 +1942,47 @@
       pieces: ['T', 'quad_v', 'tri_v']
     },
     {
-      // Generated generate3.js 2026-10-05. careless ~28% (Medium), minClears = 1, 5 solutions (2 ways up to the last piece).
-      id: 252, mode: 'lose', name: 'Shut Door', difficulty: 'Medium', solutions: 5,
-      board: ['##.#####', '##.####.', '##.##.##', '.####..#', '....###.', '.#.##.##', '##.####.', '.#.#.#.#'],
-      pieces: ['L_r90', 'Lsmall_r180', 'diag3_r90']
+      // Generated generate3.js 2026-10-05. careless ~9% (Hard), minClears = 0, 2 solutions (2 ways up to the last piece).
+      id: 260, mode: 'lose', name: 'Short Fuse', difficulty: 'Medium', solutions: 2,
+      board: ['#.#.#.##', '.###..#.', '####.##.', '....###.', '#..###.#', '##.##.##', '.#.#####', '#.######'],
+      pieces: ['Z_r90', 'L_r90', 'dom_v']
+    },
+    // ---- LOSE — BANK 4 (Stuck skill-ladder score 42–52) ----
+    {
+      // Riddle: A 2x2 hole under a 3-wide bar: the T's stem is the key that
+      // breaks the square's only home. The T has a decoy slot; a domino in
+      // the square completes a row and gives the square a new home. careless
+      // ~8% (Hard), 3 solutions.
+      id: 283, mode: 'lose', name: 'Keyhole', difficulty: 'Medium', solutions: 3,
+      board: ['#####..#', '.######.', '##...#..', '###..###', '###..###', '..######', '#...##.#', '##.###.#'],
+      pieces: ['T', 'sq2', 'dom_h']
     },
     {
-      // Generated 2026-09-27 (generate.js). careless ~27% (Medium), minClears = 2, 10 solutions.
-      id: 242, mode: 'lose', name: 'Quicksand', difficulty: 'Medium', solutions: 10,
-      board: ['#.######', '##..#.##', '.##..##.', '....#.##', '.#####.#', '#..#####', '..######', '#..#.###'],
-      pieces: ['diag3_r90', 'Lsmall_r180', 'bigL_r90', 'L']
-    },
-
-    // ---- LOSE — BANK 2 (sorted easiest → hardest by measured careless-play rate; merge-levels.js) ----
-    {
-      // Generated 2026-09-27 (generate.js). careless ~35% (Medium), minClears = 1, 17 solutions.
-      id: 223, mode: 'lose', name: 'Tar Pit', difficulty: 'Medium', solutions: 14,
-      board: ['.#####.#', '##.####.', '#.##..##', '....####', '#.###..#', '####...#', '#####..#', '##.#.###'],
-      pieces: ['tri_h', 'diag2_r90', 'S']
+      // Generated generate3.js 2026-10-05. careless ~13% (Hard), minClears = 1, 3 solutions (2 ways up to the last piece).
+      id: 264, mode: 'lose', name: 'Clamp', difficulty: 'Medium', solutions: 3,
+      board: ['####.###', '#######.', '.##.....', '##.#.#..', '.###.#..', '#.######', '##.####.', '##..###.'],
+      pieces: ['tri_h', 'L_r270', 'L_r90']
     },
     {
-      // Generated 2026-09-27 (generate.js). careless ~35% (Medium), minClears = 2, 4 solutions.
-      id: 230, mode: 'lose', name: 'Cold Case', difficulty: 'Medium', solutions: 2,
-      board: ['#.###.#.', '#.####.#', '#######.', '.#######', '#.####..', '##.###.#', '###.##.#', '##...###'],
-      pieces: ['Jsmall', 'dom_h', 'corner']
+      // Generated 2026-09-27 (generate.js). careless ~11% (Hard), minClears = 1, 5 solutions.
+      id: 236, mode: 'lose', name: 'Closed Circuit', difficulty: 'Medium', solutions: 4,
+      board: ['##.##.##', '#...####', '####.###', '####..#.', '##.##.##', '...###.#', '##.#.###', '.#####.#'],
+      pieces: ['S_r90', 'dom_v', 'tri_h']
     },
     {
-      // Generated 2026-09-27 (generate.js). careless ~27% (Medium), minClears = 2, 34 solutions.
-      id: 245, mode: 'lose', name: 'Padlock', difficulty: 'Medium', solutions: 34,
-      board: ['##...###', '##....#.', '##...###', '##..####', '..######', '######.#', '.######.', '####..##'],
-      pieces: ['Lsmall_r180', 'diag3_r90', 'Lsmall', 'bigL']
+      // Generated generate3.js 2026-10-05. careless ~12% (Hard), minClears = 1, 7 solutions (1 way up to the last piece).
+      id: 258, mode: 'lose', name: 'Jam Jar', difficulty: 'Medium', solutions: 7,
+      board: ['#####.##', '####.###', '#.######', '##..####', '#..#####', '.####...', '.#.##..#', '.#####.#'],
+      pieces: ['S', 'tri_v', 'pentT']
+    },
+    {
+      // Riddle: One square, two doors, two T-shaped keys. The upright T's
+      // stem drops into the upper door; the sideways T's nub pokes into the
+      // lower one. Each key also fits the other door - but then one door
+      // stays open. careless ~11% (Hard), 2 solutions.
+      id: 287, mode: 'lose', name: 'Double Lock', difficulty: 'Medium', solutions: 2,
+      board: ['.###...#', '#...#.##', '##..###.', '.#..####', '####.##.', '.###...#', '..##...#', '.#.###.#'],
+      pieces: ['T', 'T_r270', 'sq2']
     },
     {
       // Generated 2026-09-27 (generate.js). careless ~74% (Easy), minClears = 2, 3 solutions.
@@ -1841,249 +1991,10 @@
       pieces: ['diag3_r90', 'tri_v', 'T_r180']
     },
     {
-      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 1, 4 solutions.
-      id: 225, mode: 'lose', name: 'Lockjaw', difficulty: 'Medium', solutions: 2,
-      board: ['#.##...#', '.##..###', '##.#####', '###.##.#', '#..##...', '##.##..#', '##..####', '##.####.'],
-      pieces: ['Jsmall', 'L_r180', 'Z_r90']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~31% (Medium), minClears = 1, 28 solutions.
-      id: 219, mode: 'lose', name: 'Stalemate', difficulty: 'Medium', solutions: 28,
-      board: ['.###.###', '###.#.#.', '####...#', '.##.##.#', '##..##.#', '#..####.', '.#.#####', '######.#'],
-      pieces: ['diag2', 'J_r270', 'dom_v']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~49% (Easy), minClears = 2, 16 solutions.
-      id: 218, mode: 'lose', name: 'Snag', difficulty: 'Hard', solutions: 13,
-      board: ['##..#.#.', '.#######', '##..####', '#.##.##.', '.######.', '....####', '#..###..', '#.######'],
-      pieces: ['quad_h', 'J_r180', 'L_r180', 'diag3']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 2, 284 solutions.
-      id: 224, mode: 'lose', name: 'Roadblock', difficulty: 'Medium', solutions: 279,
-      board: ['##.####.', '#######.', '#.####..', '..######', '#...#.##', '#.###..#', '##.####.', '###...##'],
-      pieces: ['dot', 'Z', 'dom_h', 'Z']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 1, 41 solutions.
-      id: 226, mode: 'lose', name: 'Tourniquet', difficulty: 'Hard', solutions: 40,
-      board: ['####.##.', '###..###', '###..###', '.#.####.', '##.####.', '##...#.#', '##.#####', '#.###.##'],
-      pieces: ['dom_h', 'bigL_r180', 'dot']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~32% (Medium), minClears = 0, 11 solutions.
-      id: 222, mode: 'lose', name: 'Choke Point', difficulty: 'Medium', solutions: 9,
-      board: ['##.#####', '#.#.##.#', '#.#..###', '.#.#####', '#..#....', '###..###', '.###..##', '#####.##'],
-      pieces: ['dom_v', 'tri_v', 'dom_v']
-    },
-
-    // ---- LOSE — BANK 3 (sorted easiest → hardest by measured careless-play rate; merge-levels.js) ----
-    {
-      // Generated 2026-09-27 (generate.js). careless ~28% (Medium), minClears = 1, 8 solutions.
-      id: 227, mode: 'lose', name: 'Standstill', difficulty: 'Hard', solutions: 14,
-      board: ['..###.##', '.#######', '##..####', '.####...', '#######.', '##.##..#', '#.#...##', '###.#..#'],
-      pieces: ['tri_h', 'dom_h', 'S']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~35% (Medium), minClears = 2, 17 solutions.
-      id: 228, mode: 'lose', name: 'Bear Trap', difficulty: 'Hard', solutions: 7,
-      board: ['######..', '##.####.', '######.#', '.#######', '.##...##', '.#.##...', '..##.###', '#.#.#..#'],
-      pieces: ['dom_h', 'S_r90', 'S_r90', 'J_r270']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~34% (Medium), minClears = 2, 1 solution.
-      id: 220, mode: 'lose', name: 'Fault Line', difficulty: 'Hard', solutions: 2,
-      board: ['##..##.#', '##.#####', '...#####', '#.###.##', '####.#.#', '..####..', '#.##.###', '##.##.##'],
-      pieces: ['T', 'diag3', 'bigL_r90']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~81% (Easy), minClears = 1, 39 solutions.
-      id: 213, mode: 'lose', name: 'Sinkhole', difficulty: 'Hard', solutions: 31,
-      board: ['.#.####.', '######.#', '#.###...', '###.#..#', '#..#####', '.#####..', '#.####.#', '#..#.###'],
-      pieces: ['dom_h', 'tri_h', 'tri_h', 'diag2']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~15% (Hard), minClears = 1, 4 solutions (2 ways up to the last piece).
-      id: 267, mode: 'lose', name: 'Checkmate', difficulty: 'Hard', solutions: 4,
-      board: ['.##.##..', '...#.#.#', '#.######', '..#####.', '######.#', '#.#.#.##', '####.###', '######..'],
-      pieces: ['J_r90', 'Jsmall', 'T']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~13% (Hard), minClears = 1, 3 solutions (2 ways up to the last piece).
-      id: 264, mode: 'lose', name: 'Clamp', difficulty: 'Hard', solutions: 3,
-      board: ['####.###', '#######.', '.##.....', '##.#.#..', '.###.#..', '#.######', '##.####.', '##..###.'],
-      pieces: ['tri_h', 'L_r270', 'L_r90']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~12% (Hard), minClears = 1, 7 solutions (1 way up to the last piece).
-      id: 258, mode: 'lose', name: 'Jam Jar', difficulty: 'Hard', solutions: 7,
-      board: ['#####.##', '####.###', '#.######', '##..####', '#..#####', '.####...', '.#.##..#', '.#####.#'],
-      pieces: ['S', 'tri_v', 'pentT']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~11% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
-      id: 261, mode: 'lose', name: 'Tight Spot', difficulty: 'Hard', solutions: 1,
-      board: ['..##.#..', '####.###', '##.#####', '##..###.', '...#.#.#', '#.#...##', '####.###', '#####..#'],
-      pieces: ['T', 'Lsmall_r180', 'bigL_r90']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~10% (Hard), minClears = 1, 2 solutions (1 way up to the last piece).
-      id: 262, mode: 'lose', name: 'Last Nail', difficulty: 'Hard', solutions: 2,
-      board: ['.####.##', '######..', '.####.#.', '#.##.###', '#####.#.', '####...#', '#.##.###', '#...###.'],
-      pieces: ['Jsmall', 'L_r90', 'tri_h']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~10% (Hard), minClears = 2, 7 solutions.
-      id: 235, mode: 'lose', name: 'Ratchet Down', difficulty: 'Hard', solutions: 7,
-      board: ['.####.##', '#.#..###', '######.#', '##...###', '##.#####', '#..#####', '##..###.', '##.#.###'],
-      pieces: ['tri_h', 'bigL_r270', 'J']
-    },
-
-    // ---- LOSE — BANK 4 (sorted easiest → hardest by measured careless-play rate; merge-levels.js) ----
-    {
-      // Generated generate3.js 2026-10-05. careless ~9% (Hard), minClears = 0, 2 solutions (1 way up to the last piece).
-      id: 255, mode: 'lose', name: 'Keyhole', difficulty: 'Hard', solutions: 2,
-      board: ['.######.', '.#####.#', '#####.##', '###.##.#', '.#.#.#..', '###..##.', '##.#..##', '#.####.#'],
-      pieces: ['L', 'diag3', 'dom_h']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~10% (Hard), minClears = 1, 2 solutions.
-      id: 247, mode: 'lose', name: 'Under Lock', difficulty: 'Hard', solutions: 2,
-      board: ['#.#.#.##', '..#..###', '####.##.', '##.###.#', '######.#', '#...###.', '.###.###', '##..###.'],
-      pieces: ['diag2', 'Jsmall', 'S_r90']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~9% (Hard), minClears = 1, 2 solutions (2 ways up to the last piece).
-      id: 253, mode: 'lose', name: 'Dead Weight', difficulty: 'Hard', solutions: 2,
-      board: ['####...#', '#.##.#..', '.###.#..', '###.#.##', '######..', '.#######', '#.#.####', '##.#####'],
-      pieces: ['tri_v', 'T_r270', 'dom_h']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~9% (Hard), minClears = 0, 2 solutions (2 ways up to the last piece).
-      id: 260, mode: 'lose', name: 'Short Fuse', difficulty: 'Hard', solutions: 2,
-      board: ['#.#.#.##', '.###..#.', '####.##.', '....###.', '#..###.#', '##.##.##', '.#.#####', '#.######'],
-      pieces: ['Z_r90', 'L_r90', 'dom_v']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~13% (Hard), minClears = 0, 35 solutions.
-      id: 231, mode: 'lose', name: 'Brick Wall', difficulty: 'Hard', solutions: 33,
-      board: ['.####.##', '######.#', '####..#.', '####....', '..##.##.', '#..####.', '###.####', '#.##..#.'],
-      pieces: ['dot', 'dom_v', 'tri_h']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~7% (Hard), minClears = 1, 2 solutions (2 ways up to the last piece).
-      id: 254, mode: 'lose', name: 'Boxed In', difficulty: 'Hard', solutions: 2,
-      board: ['#####...', '.####.##', '#.###.##', '######.#', '.#######', '#...####', '#####..#', '####.#..'],
-      pieces: ['bigL_r270', 'dom_v', 'tri_h']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~11% (Hard), minClears = 1, 5 solutions.
-      id: 236, mode: 'lose', name: 'Closed Circuit', difficulty: 'Hard', solutions: 4,
-      board: ['##.##.##', '#...####', '####.###', '####..#.', '##.##.##', '...###.#', '##.#.###', '.#####.#'],
-      pieces: ['S_r90', 'dom_v', 'tri_h']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~5% (Hard), minClears = 2, 1 solution (1 way up to the last piece).
-      id: 257, mode: 'lose', name: 'Stopgap', difficulty: 'Hard', solutions: 1,
-      board: ['.######.', '###...##', '.#######', '##..####', '#..#####', '##.##.##', '##.#####', '##...#.#'],
-      pieces: ['L_r180', 'Lsmall_r180', 'J_r180']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~4% (Hard), minClears = 1, 10 solutions.
-      id: 246, mode: 'lose', name: 'Rigor', difficulty: 'Hard', solutions: 10,
-      board: ['#.##.##.', '##.####.', '.#.####.', '#.####.#', '####..#.', '#...####', '.######.', '#.##.###'],
-      pieces: ['diag3', 'dom_h', 'dom_h', 'dom_v']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~4% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
-      id: 268, mode: 'lose', name: 'Sealed Lips', difficulty: 'Hard', solutions: 1,
-      board: ['#####.##', '##.####.', '##.###..', '####.##.', '..##.##.', '###.###.', '##..####', '.###.###'],
-      pieces: ['diag3', 'L_r180', 'dom_h']
-    },
-
-    // ---- LOSE — BANK 5 (sorted easiest → hardest by measured careless-play rate; merge-levels.js) ----
-    {
       // Generated generate3.js 2026-10-05. careless ~4% (Hard), minClears = 0, 3 solutions (2 ways up to the last piece).
-      id: 259, mode: 'lose', name: 'Lockstep', difficulty: 'Hard', solutions: 3,
+      id: 259, mode: 'lose', name: 'Lockstep', difficulty: 'Medium', solutions: 3,
       board: ['####.#.#', '#.##.###', '##.#####', '#..##.##', '##..#.##', '.#.##.#.', '###.#.##', '...###.#'],
       pieces: ['dom_h', 'quad_v', 'dom_v']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~4% (Hard), minClears = 1, 8 solutions.
-      id: 248, mode: 'lose', name: 'Endgame Lock', difficulty: 'Hard', solutions: 8,
-      board: ['##.##..#', '.#.#####', '.#####.#', '####...#', '.#####..', '#.#.####', '######.#', '.##..#.#'],
-      pieces: ['dom_h', 'Jsmall', 'T_r90', 'dom_h']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~12% (Hard), minClears = 1, 10 solutions.
-      id: 239, mode: 'lose', name: 'Full Stop', difficulty: 'Hard', solutions: 4,
-      board: ['####..#.', '.###...#', '####.###', '#####..#', '.##.#.##', '##.#.###', '##.#####', '#....###'],
-      pieces: ['pentT_r270', 'J', 'dot']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~3% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
-      id: 256, mode: 'lose', name: 'Snare', difficulty: 'Hard', solutions: 1,
-      board: ['##.##..#', '#####.##', '#.#.####', '###.####', '###.#.##', '.#.#.#.#', '##...#.#', '###..##.'],
-      pieces: ['J_r270', 'tri_h', 'tri_v']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~7% (Hard), minClears = 2, 22 solutions.
-      id: 237, mode: 'lose', name: 'Deadfall', difficulty: 'Hard', solutions: 21,
-      board: ['.#.#.###', '#.####..', '##...###', '###..###', '#####...', '##.#.#.#', '.###.###', '.#####.#'],
-      pieces: ['sq2', 'dom_v', 'Z', 'T']
-    },
-    {
-      // naiveJamRate ~2% (Hard) on CHAMBER.
-      id: 202, mode: 'lose', name: 'The Vault', difficulty: 'Hard', solutions: 9,
-      board: CHAMBER, pieces: ['T', 'tri_v', 'diag2']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~2% (Hard), minClears = 1, 2 solutions (2 ways up to the last piece).
-      id: 263, mode: 'lose', name: 'Bind', difficulty: 'Hard', solutions: 2,
-      board: ['.#.###.#', '.#######', '#.#.#.##', '#####.##', '####.###', '###.#.##', '##.##...', '###.##..'],
-      pieces: ['dot', 'J_r270', 'diag3']
-    },
-    {
-      // Generated generate3.js 2026-10-05. careless ~2% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
-      id: 265, mode: 'lose', name: 'Wedge', difficulty: 'Hard', solutions: 1,
-      board: ['###.#.#.', '###....#', '#.#####.', '##..##.#', '###.####', '.##.####', '####...#', '###.###.'],
-      pieces: ['quad_h', 'dom_h', 'L_r180']
-    },
-    {
-      // naiveJamRate ~1% (Hard) on CHAMBER — 4 pieces.
-      id: 204, mode: 'lose', name: 'Sealed', difficulty: 'Hard', solutions: 87,
-      board: CHAMBER, pieces: ['tri_v', 'corner', 'L', 'dom_v']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~6% (Hard), minClears = 1, 41 solutions.
-      id: 234, mode: 'lose', name: 'Impasse', difficulty: 'Hard', solutions: 28,
-      board: ['.#######', '##.#.###', '#..#####', '#######.', '###.##.#', '.#######', '.####..#', '..#..###'],
-      pieces: ['Jsmall', 'dom_h', 'dot', 'dom_v']
-    },
-
-    // ---- LOSE — BANK 6 (sorted easiest → hardest by measured careless-play rate; merge-levels.js) ----
-    {
-      // naiveJamRate ~1% (Hard) on CHAMBER.
-      id: 203, mode: 'lose', name: 'Chamber Lock', difficulty: 'Hard', solutions: 2,
-      board: CHAMBER, pieces: ['tri_v', 'pent_v', 'J']
-    },
-    {
-      // naiveJamRate ~1% (Hard) on CHAMBER — careless play almost never
-      // stumbles into the jam; it takes a real plan.
-      id: 201, mode: 'lose', name: 'Hollow', difficulty: 'Hard', solutions: 2,
-      board: CHAMBER, pieces: ['tri_v', 'L', 'corner']
-    },
-    {
-      // naiveJamRate <1% (Hard) on CHAMBER.
-      id: 205, mode: 'lose', name: 'Airtight', difficulty: 'Hard', solutions: 4,
-      board: CHAMBER, pieces: ['quad_h', 'dom_h', 'Lsmall']
-    },
-    {
-      // Rewritten 2026-08-23 — the original shipped with Jsmall, unplaceable
-      // on THICK's pristine board for the same reason. naiveJamRate ~0.4%
-      // (Hard).
-      id: 209, mode: 'lose', name: 'Thick Skin', difficulty: 'Hard', solutions: 22,
-      board: THICK, pieces: ['dom_v', 'Lsmall_r180', 'diag2_r90', 'Z']
     },
     {
       // Rewritten 2026-08-23 — the original shipped with quad_h, which can
@@ -2093,25 +2004,14 @@
       // board only ever fits dot/diag2/diag3, so every ANTI/DIAG level's
       // piece set is now drawn from that pool specifically. naiveJamRate
       // ~0.2% (Hard) — verified no piece is stuck at the start.
-      id: 207, mode: 'lose', name: 'Crossfire', difficulty: 'Hard', solutions: 12,
+      id: 207, mode: 'lose', name: 'Crossfire', difficulty: 'Medium', solutions: 12,
       board: ANTI, pieces: ['diag2', 'diag2', 'diag2', 'diag3']
     },
     {
-      // Generated generate3.js 2026-10-05. careless ~0% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
-      id: 266, mode: 'lose', name: 'Stalled', difficulty: 'Hard', solutions: 1,
-      board: ['.######.', '.#######', '.#.##...', '.##.####', '##.###.#', '#...####', '##.#.#..', '.##.###.'],
-      pieces: ['T', 'tri_h', 'dot']
-    },
-    {
-      // Generated 2026-09-27 (generate.js). careless ~10% (Hard), minClears = 1, 6 solutions.
-      id: 233, mode: 'lose', name: 'Hard Stop', difficulty: 'Hard', solutions: 3,
-      board: ['.####..#', '#.#.##.#', '.....#.#', '####.#..', '#.##.###', '######..', '######.#', '#.######'],
-      pieces: ['corner', 'quad_v', 'dom_v', 'T_r180']
-    },
-    {
-      // naiveJamRate <1% (Hard) on CHAMBER — 4 pieces.
-      id: 206, mode: 'lose', name: 'No Exit', difficulty: 'Hard', solutions: 21,
-      board: CHAMBER, pieces: ['Jsmall', 'tri_v', 'dom_h', 'sq2']
+      // Generated 2026-09-27 (generate.js). careless ~4% (Hard), minClears = 1, 8 solutions.
+      id: 248, mode: 'lose', name: 'Endgame Lock', difficulty: 'Medium', solutions: 8,
+      board: ['##.##..#', '.#.#####', '.#####.#', '####...#', '.#####..', '#.#.####', '######.#', '.##..#.#'],
+      pieces: ['dom_h', 'Jsmall', 'T_r90', 'dom_h']
     },
     {
       // Rewritten 2026-08-23 — the original shipped with Lsmall, which can
@@ -2119,60 +2019,52 @@
       // cells; ANTI's are always diagonal neighbors) — same instant-jam
       // bug as Crossfire above, fixed the same way. naiveJamRate ~0.4%
       // (Hard) on DIAG this time, for board variety.
-      id: 208, mode: 'lose', name: 'Diagonal Cut', difficulty: 'Hard', solutions: 12,
+      id: 208, mode: 'lose', name: 'Diagonal Cut', difficulty: 'Medium', solutions: 12,
       board: DIAG, pieces: ['diag2_r90', 'diag2_r90', 'diag2_r90', 'diag3_r90']
     },
+    // ---- LOSE — BANK 5 (Stuck skill-ladder score 52–69) ----
     {
-      // Rewritten 2026-08-23 — the original shipped with diag2, unplaceable
-      // on THICK's pristine board for the same reason. naiveJamRate ~0%
-      // (Hard).
-      id: 210, mode: 'lose', name: 'Last Stand', difficulty: 'Hard', solutions: 4,
-      board: THICK, pieces: ['dom_h', 'dom_v', 'Lsmall_r180', 'S_r90']
-    },
-    // ---- LOSE — BANK 7: hand-designed riddles (2026-10-14, riddle.js). Each level is built around
-    //      one named mechanic; ordered by the depth of the idea, not by the careless-play rate. ----
-    {
-      // Riddle: A seven-cell corridor, a 5-bar and a domino. Whichever goes
-      // first must go in the middle: the domino at either end leaves five
-      // cells, the bar at either end leaves two. careless ~34% (Medium), 5
-      // solutions.
-      id: 279, mode: 'lose', name: 'Middle of the Road', difficulty: 'Medium', solutions: 5,
-      board: ['####.##.', '##.#####', '#####.##', '.......#', '#.#####.', '##.####.', '####.##.', '###.####'],
-      pieces: ['pent_h', 'dom_h', 'tri_v']
+      // Generated generate3.js 2026-10-05. careless ~11% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
+      id: 261, mode: 'lose', name: 'Tight Spot', difficulty: 'Medium', solutions: 1,
+      board: ['..##.#..', '####.###', '##.#####', '##..###.', '...#.#.#', '#.#...##', '####.###', '#####..#'],
+      pieces: ['T', 'Lsmall_r180', 'bigL_r90']
     },
     {
-      // Riddle: The T has one home. The vertical domino fits its stem exactly
-      // — and completes the column, which gives the T a second home. The
-      // horizontal domino must do the job; the vertical one goes to a dump.
-      // careless ~8% (Hard), 4 solutions.
-      id: 280, mode: 'lose', name: 'Hold Your Fire', difficulty: 'Hard', solutions: 4,
-      board: ['##.###.#', '.#####.#', '##...##.', '###.##.#', '#######.', '...#.##.', '####..##', '######.#'],
-      pieces: ['T', 'dom_h', 'dom_v']
+      // Generated 2026-09-27 (generate.js). careless ~6% (Hard), minClears = 1, 41 solutions.
+      id: 234, mode: 'lose', name: 'Impasse', difficulty: 'Medium', solutions: 28,
+      board: ['.#######', '##.#.###', '#..#####', '#######.', '###.##.#', '.#######', '.####..#', '..#..###'],
+      pieces: ['Jsmall', 'dom_h', 'dot', 'dom_v']
     },
     {
-      // Riddle: The T has two homes. Don't place it: plug both doors with the
-      // domino and the small L, which each have tempting dumps. careless ~7%
-      // (Hard), 3 solutions.
-      id: 281, mode: 'lose', name: 'Two Doors', difficulty: 'Hard', solutions: 3,
-      board: ['####.#..', '#...####', '##.#.###', '.######.', '.#.####.', '####...#', '..###.##', '#.###.##'],
-      pieces: ['T', 'dom_v', 'Lsmall_r180']
+      // Riddle: A six-step staircase. The 3-diagonal climbs any three
+      // consecutive steps; the 2-diagonal must break it exactly in the middle
+      // — anywhere else leaves three steps in a row. careless ~1% (Hard), 1
+      // solution.
+      id: 286, mode: 'lose', name: 'Zigzag', difficulty: 'Medium', solutions: 1,
+      board: ['#.#####.', '.#####..', '.####.##', '.###.###', '.##.####', '.#.#####', '..######', '##......'],
+      pieces: ['diag3', 'diag2', 'dom_v']
     },
     {
-      // Riddle: A seven-cell corridor with two roots under it; the T can
-      // stand on either. The 4-bar must cover both stems at once — only its
-      // two middle positions do. careless ~17% (Hard), 2 solutions.
-      id: 282, mode: 'lose', name: 'Roots', difficulty: 'Hard', solutions: 2,
-      board: ['####.##.', '###.####', '.......#', '#.###.##', '###.###.', '#.#####.', '.######.', '##.###.#'],
-      pieces: ['quad_h', 'T', 'tri_v']
+      // naiveJamRate <1% (Hard) on CHAMBER.
+      id: 205, mode: 'lose', name: 'Airtight', difficulty: 'Medium', solutions: 4,
+      board: CHAMBER, pieces: ['quad_h', 'dom_h', 'Lsmall']
     },
     {
-      // Riddle: A 2x2 hole under a 3-wide bar: the T's stem is the key that
-      // breaks the square's only home. The T has a decoy slot; a domino in
-      // the square completes a row and gives the square a new home. careless
-      // ~8% (Hard), 3 solutions.
-      id: 283, mode: 'lose', name: 'Keyhole', difficulty: 'Hard', solutions: 3,
-      board: ['#####..#', '.######.', '##...#..', '###..###', '###..###', '..######', '#...##.#', '##.###.#'],
-      pieces: ['T', 'sq2', 'dom_h']
+      // Generated 2026-09-27 (generate.js). careless ~10% (Hard), minClears = 2, 7 solutions.
+      id: 235, mode: 'lose', name: 'Ratchet Down', difficulty: 'Medium', solutions: 7,
+      board: ['.####.##', '#.#..###', '######.#', '##...###', '##.#####', '#..#####', '##..###.', '##.#.###'],
+      pieces: ['tri_h', 'bigL_r270', 'J']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~5% (Hard), minClears = 2, 1 solution (1 way up to the last piece).
+      id: 257, mode: 'lose', name: 'Stopgap', difficulty: 'Hard', solutions: 1,
+      board: ['.######.', '###...##', '.#######', '##..####', '#..#####', '##.##.##', '##.#####', '##...#.#'],
+      pieces: ['L_r180', 'Lsmall_r180', 'J_r180']
+    },
+    {
+      // naiveJamRate <1% (Hard) on CHAMBER — 4 pieces.
+      id: 206, mode: 'lose', name: 'No Exit', difficulty: 'Hard', solutions: 21,
+      board: CHAMBER, pieces: ['Jsmall', 'tri_v', 'dom_h', 'sq2']
     },
     {
       // Riddle: The square has four homes: three in a 2x4 room and one 2x2
@@ -2184,31 +2076,37 @@
       pieces: ['sq2', 'tri_h', 'dom_h']
     },
     {
-      // Riddle: A checkerboard of holes: only diagonal pieces fit. The
-      // 3-diagonal has two staircases; one 2-diagonal on the main axis breaks
-      // both at once, the other goes to a corner. careless ~6% (Hard), 6
-      // solutions.
-      id: 285, mode: 'lose', name: 'Checkerboard', difficulty: 'Hard', solutions: 6,
-      board: ['.######.', '#.####.#', '##.#.###', '###.#.##', '##.#.###', '###.#.##', '#.####.#', '.######.'],
-      pieces: ['diag3', 'diag2_r90', 'diag2']
+      // Generated 2026-12-12 (generate4.js --lose), picked by the Stuck skill ladder: random 4%, no-clears 4%,
+      // choker 0%, planner 100% → score 67. 1 solution.
+      id: 310, mode: 'lose', name: 'Dead End', difficulty: 'Hard', solutions: 1,
+      board: ['.###...#', '.####.#.', '..###.##', '#..##.##', '#...####', '##..####', '##..####', '#..#####'],
+      pieces: ['T_r180', 'J_r90', 'T_r180', 'bigL_r180']
     },
     {
-      // Riddle: A six-step staircase. The 3-diagonal climbs any three
-      // consecutive steps; the 2-diagonal must break it exactly in the middle
-      // — anywhere else leaves three steps in a row. careless ~1% (Hard), 1
-      // solution.
-      id: 286, mode: 'lose', name: 'Zigzag', difficulty: 'Hard', solutions: 1,
-      board: ['#.#####.', '.#####..', '.####.##', '.###.###', '.##.####', '.#.#####', '..######', '##......'],
-      pieces: ['diag3', 'diag2', 'dom_v']
+      // naiveJamRate ~1% (Hard) on CHAMBER.
+      id: 203, mode: 'lose', name: 'Chamber Lock', difficulty: 'Hard', solutions: 2,
+      board: CHAMBER, pieces: ['tri_v', 'pent_v', 'J']
+    },
+    // ---- LOSE — BANK 6 (Stuck skill-ladder score 68–84) ----
+    {
+      // Generated 2026-12-12 (generate4.js --lose), picked by the Stuck skill ladder: random 1%, no-clears 4%,
+      // choker 0%, planner 100% → score 67. 4 solutions.
+      id: 311, mode: 'lose', name: 'No Way Out', difficulty: 'Hard', solutions: 4,
+      board: ['####....', '####....', '######.#', '###..###', '.....###', '.....###', '....####', '#..#####'],
+      pieces: ['T_r90', 'T_r90', 'tri_h', 'quad_h']
     },
     {
-      // Riddle: One square, two doors, two T-shaped keys. The upright T's
-      // stem drops into the upper door; the sideways T's nub pokes into the
-      // lower one. Each key also fits the other door - but then one door
-      // stays open. careless ~11% (Hard), 2 solutions.
-      id: 287, mode: 'lose', name: 'Double Lock', difficulty: 'Hard', solutions: 2,
-      board: ['.###...#', '#...#.##', '##..###.', '.#..####', '####.##.', '.###...#', '..##...#', '.#.###.#'],
-      pieces: ['T', 'T_r270', 'sq2']
+      // Generated 2026-12-12 (generate4.js --lose), picked by the Stuck skill ladder: random 1%, no-clears 3%,
+      // choker 0%, planner 100% → score 68. 4 solutions.
+      id: 312, mode: 'lose', name: 'Cement', difficulty: 'Hard', solutions: 4,
+      board: ['#..#####', '#.######', '.#######', '...#####', '#.####..', '#######.', '#####...', '##....##'],
+      pieces: ['tri_h', 'Jsmall', 'quad_h', 'Jsmall']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~12% (Hard), minClears = 1, 10 solutions.
+      id: 239, mode: 'lose', name: 'Full Stop', difficulty: 'Hard', solutions: 4,
+      board: ['####..#.', '.###...#', '####.###', '#####..#', '.##.#.##', '##.#.###', '##.#####', '#....###'],
+      pieces: ['pentT_r270', 'J', 'dot']
     },
     {
       // Riddle: The square has three homes. The upper door's rows are
@@ -2219,6 +2117,110 @@
       id: 288, mode: 'lose', name: 'Three Doors', difficulty: 'Hard', solutions: 6,
       board: ['.####...', '#..#####', '#..#####', '.####..#', '###..##.', '.##..###', '...##..#', '##.##..#'],
       pieces: ['sq2', 'dom_v', 'dom_h', 'Lsmall']
+    },
+    {
+      // Generated 2026-12-12 (generate4.js --lose), picked by the Stuck skill ladder: random 17%, no-clears 23%,
+      // choker 0%, planner 0% → score 78. 5 solutions.
+      id: 314, mode: 'lose', name: 'Pinned', difficulty: 'Hard', solutions: 5,
+      board: ['#.###.##', '......##', '..##..##', '#.#####.', '#.######', '..######', '#######.', '######..'],
+      pieces: ['sq2', 'sq2', 'T', 'L_r180']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~9% (Hard), minClears = 1, 2 solutions (2 ways up to the last piece).
+      id: 253, mode: 'lose', name: 'Dead Weight', difficulty: 'Hard', solutions: 2,
+      board: ['####...#', '#.##.#..', '.###.#..', '###.#.##', '######..', '.#######', '#.#.####', '##.#####'],
+      pieces: ['tri_v', 'T_r270', 'dom_h']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~49% (Easy), minClears = 2, 16 solutions.
+      id: 218, mode: 'lose', name: 'Snag', difficulty: 'Hard', solutions: 13,
+      board: ['##..#.#.', '.#######', '##..####', '#.##.##.', '.######.', '....####', '#..###..', '#.######'],
+      pieces: ['quad_h', 'J_r180', 'L_r180', 'diag3']
+    },
+    {
+      // Rewritten 2026-08-23 — the original shipped with Jsmall, unplaceable
+      // on THICK's pristine board for the same reason. naiveJamRate ~0.4%
+      // (Hard).
+      id: 209, mode: 'lose', name: 'Thick Skin', difficulty: 'Hard', solutions: 22,
+      board: THICK, pieces: ['dom_v', 'Lsmall_r180', 'diag2_r90', 'Z']
+    },
+    {
+      // Generated 2026-12-12 (generate4.js --lose), picked by the Stuck skill ladder: random 3%, no-clears 21%,
+      // choker 0%, planner 0% → score 81. 4 solutions.
+      id: 313, mode: 'lose', name: 'Tight Lid', difficulty: 'Hard', solutions: 4,
+      board: ['###...##', '.#.#....', '....#.##', '#..##.##', '##.#####', '...#####', '.#.#####', '...#####'],
+      pieces: ['L_r270', 'L_r90', 'corner', 'J_r180']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~7% (Hard), minClears = 1, 2 solutions (2 ways up to the last piece).
+      id: 254, mode: 'lose', name: 'Boxed In', difficulty: 'Hard', solutions: 2,
+      board: ['#####...', '.####.##', '#.###.##', '######.#', '.#######', '#...####', '#####..#', '####.#..'],
+      pieces: ['bigL_r270', 'dom_v', 'tri_h']
+    },
+    // ---- LOSE — BANK 7 (Stuck skill-ladder score 84–100) ----
+    {
+      // Generated 2026-12-12 (generate4.js --lose), picked by the Stuck skill ladder: random 15%, no-clears 0%,
+      // choker 0%, planner 0% → score 85. 6 solutions.
+      id: 315, mode: 'lose', name: 'Lockdown', difficulty: 'Hard', solutions: 6,
+      board: ['##...###', '#....###', '....####', '..######', '######..', '.####...', '..###..#', '..######'],
+      pieces: ['pentT_r180', 'S_r90', 'S_r90', 'J']
+    },
+    {
+      // Generated 2026-12-12 (generate4.js --lose), picked by the Stuck skill ladder: random 10%, no-clears 11%,
+      // choker 0%, planner 0% → score 89. 2 solutions.
+      id: 317, mode: 'lose', name: 'Bottled Up', difficulty: 'Hard', solutions: 2,
+      board: ['...####.', '..####..', '...###..', '##.###..', '####.###', '####..##', '.###..##', '..#...##'],
+      pieces: ['S', 'J_r270', 'bigL_r90', 'T']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~10% (Hard), minClears = 1, 2 solutions (1 way up to the last piece).
+      id: 262, mode: 'lose', name: 'Last Nail', difficulty: 'Hard', solutions: 2,
+      board: ['.####.##', '######..', '.####.#.', '#.##.###', '#####.#.', '####...#', '#.##.###', '#...###.'],
+      pieces: ['Jsmall', 'L_r90', 'tri_h']
+    },
+    {
+      // Generated 2026-12-12 (generate4.js --lose), picked by the Stuck skill ladder: random 10%, no-clears 0%,
+      // choker 0%, planner 0% → score 90. 1 solution.
+      id: 316, mode: 'lose', name: 'Bricked Up', difficulty: 'Hard', solutions: 1,
+      board: ['###.....', '...#####', '#####...', '#####..#', '###.##.#', '###.#.##', '###...##', '###...##'],
+      pieces: ['T_r270', 'pentT', 'bigL_r90', 'J_r270']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~4% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
+      id: 268, mode: 'lose', name: 'Sealed Lips', difficulty: 'Hard', solutions: 1,
+      board: ['#####.##', '##.####.', '##.###..', '####.##.', '..##.##.', '###.###.', '##..####', '.###.###'],
+      pieces: ['diag3', 'L_r180', 'dom_h']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~3% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
+      id: 256, mode: 'lose', name: 'Snare', difficulty: 'Hard', solutions: 1,
+      board: ['##.##..#', '#####.##', '#.#.####', '###.####', '###.#.##', '.#.#.#.#', '##...#.#', '###..##.'],
+      pieces: ['J_r270', 'tri_h', 'tri_v']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~2% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
+      id: 265, mode: 'lose', name: 'Wedge', difficulty: 'Hard', solutions: 1,
+      board: ['###.#.#.', '###....#', '#.#####.', '##..##.#', '###.####', '.##.####', '####...#', '###.###.'],
+      pieces: ['quad_h', 'dom_h', 'L_r180']
+    },
+    {
+      // Generated generate3.js 2026-10-05. careless ~0% (Hard), minClears = 1, 1 solution (1 way up to the last piece).
+      id: 266, mode: 'lose', name: 'Stalled', difficulty: 'Hard', solutions: 1,
+      board: ['.######.', '.#######', '.#.##...', '.##.####', '##.###.#', '#...####', '##.#.#..', '.##.###.'],
+      pieces: ['T', 'tri_h', 'dot']
+    },
+    {
+      // Rewritten 2026-08-23 — the original shipped with diag2, unplaceable
+      // on THICK's pristine board for the same reason. naiveJamRate ~0%
+      // (Hard).
+      id: 210, mode: 'lose', name: 'Last Stand', difficulty: 'Hard', solutions: 4,
+      board: THICK, pieces: ['dom_h', 'dom_v', 'Lsmall_r180', 'S_r90']
+    },
+    {
+      // Generated 2026-09-27 (generate.js). careless ~10% (Hard), minClears = 1, 6 solutions.
+      id: 233, mode: 'lose', name: 'Hard Stop', difficulty: 'Hard', solutions: 3,
+      board: ['.####..#', '#.#.##.#', '.....#.#', '####.#..', '#.##.###', '######..', '######.#', '#.######'],
+      pieces: ['corner', 'quad_v', 'dom_v', 'T_r180']
     }
   ];
 
@@ -2775,21 +2777,91 @@
     var wins = 0; for (var t = 0; t < trials; t++) if (ladderGame(grid, mats, rung, rng)) wins++;
     return wins / trials;
   }
+  // ---------- The skill ladder (STUCK / lose) ----------
+  // The same idea for the opposite goal — get every remaining piece stuck:
+  //   0 random       a random piece at a random legal spot (carelessRate)
+  //   1 no-clears    never plays a line clear when it can avoid one (a
+  //                  clear makes room, which works against you)
+  //   2 choker       also plays the move that leaves the remaining pieces
+  //                  the fewest places to go (so it takes a jam it can see)
+  //   3 planner      also looks one move further for a jam
+  function ladderMobility(g, mats, mask) {
+    var n = 0;
+    for (var p = 0; p < mats.length; p++) {
+      if (mask & (1 << p)) continue;
+      var m = mats[p];
+      for (var t = 0; t + m.length <= N; t++) for (var l = 0; l + m[0].length <= N; l++) if (ENGINE.fits(g, m, t, l)) n++;
+    }
+    return n;
+  }
+  // One Stuck game by a player of the given rung; true if it ends in a jam.
+  function ladderGameLose(grid, mats, rung, rng) {
+    var g = grid, mask = 0, full = (1 << mats.length) - 1;
+    function lowest(list, score) { var best = Infinity, out = []; list.forEach(function (m) { var v = score(m); if (v < best) { best = v; out = [m]; } else if (v === best) out.push(m); }); return out; }
+    while (true) {
+      if (isJammed(g, mats, mask)) return true;
+      if (mask === full) return false;
+      var cands = ladderMoves(g, mats, mask);
+      if (!cands.length) return false; // unreachable: not jammed means something fits
+      if (rung >= 1) { var quiet = cands.filter(function (m) { return !m.cleared; }); if (quiet.length) cands = quiet; }
+      var pick;
+      if (rung >= 2) {
+        cands.forEach(function (m) { var mk = mask | (1 << m.p); m.mk = mk; m.mob = mk === full ? Infinity : ladderMobility(m.board, mats, mk); }); // placing the last piece is a loss
+        var pool = lowest(cands, function (m) { return m.mob; });
+        if (rung >= 3 && pool[0].mob > 0 && pool[0].mob !== Infinity) {
+          // no jam in one: prefer a move from which the best follow-up leaves the least room
+          cands.forEach(function (m) {
+            if (m.mob === Infinity) { m.next = Infinity; return; }
+            var best = Infinity, nx = ladderMoves(m.board, mats, m.mk);
+            for (var i = 0; i < nx.length; i++) { if (nx[i].cleared) continue; var mk2 = m.mk | (1 << nx[i].p); if (mk2 === full) continue; var v = ladderMobility(nx[i].board, mats, mk2); if (v < best) best = v; if (best === 0) break; }
+            m.next = best;
+          });
+          pool = lowest(lowest(cands, function (m) { return m.next; }), function (m) { return m.mob; });
+        }
+        pick = pool[Math.floor(rng() * pool.length)];
+      } else {
+        var ps = []; cands.forEach(function (m) { if (ps.indexOf(m.p) === -1) ps.push(m.p); });
+        var pp = ps[Math.floor(rng() * ps.length)], mine = cands.filter(function (m) { return m.p === pp; });
+        pick = mine[Math.floor(rng() * mine.length)];
+      }
+      g = pick.board; mask |= 1 << pick.p;
+    }
+  }
+  function ladderRateLose(grid, mats, rung, trials, rng) {
+    var wins = 0; for (var t = 0; t < trials; t++) if (ladderGameLose(grid, mats, rung, rng)) wins++;
+    return wins / trials;
+  }
+
   var LADDER_WEIGHTS = [0.10, 0.30, 0.30, 0.30];
+  // The score counts each rung at no less than the rung below it: a smarter
+  // player can always fall back to playing like a simpler one. Without this
+  // a trick level whose rule of thumb backfires (every heuristic 0%, random
+  // play 20%) scored as the hardest in the game.
+  function ladderScore(r) {
+    var solved = 0, floor = 0;
+    for (var i = 0; i < 4; i++) { floor = Math.max(floor, r[i]); solved += LADDER_WEIGHTS[i] * floor; }
+    return Math.round((1 - solved) * 1000) / 10;
+  }
   function skillRating(grid, keys, shapes, opts) {
+    if (opts && opts.isLose) {
+      var rngL = opts.rng || Math.random, kL = opts.scale || 1;
+      var matsL = keys.map(function (key) { return shapes[key]; });
+      var gL = grid.map(function (row) { return row.map(function (c) { return c ? 1 : 0; }); });
+      var rL = [carelessRate(gL, keys, shapes, true, Math.round(3000 * kL), rngL), ladderRateLose(gL, matsL, 1, Math.round(1500 * kL), rngL), ladderRateLose(gL, matsL, 2, Math.round(600 * kL), rngL), ladderRateLose(gL, matsL, 3, Math.round(300 * kL), rngL)];
+      return { rates: rL, score: ladderScore(rL) };
+    }
     opts = opts || {}; var rng = opts.rng || Math.random, k = opts.scale || 1;
     var mats = keys.map(function (key) { return shapes[key]; });
     var g = grid.map(function (row) { return row.map(function (c) { return c ? 1 : 0; }); });
     var r = [carelessRate(g, keys, shapes, false, Math.round(3000 * k), rng), ladderRate(g, mats, 1, Math.round(1500 * k), rng), ladderRate(g, mats, 2, Math.round(800 * k), rng), ladderRate(g, mats, 3, Math.round(400 * k), rng)];
-    var solved = 0; for (var i = 0; i < 4; i++) solved += LADDER_WEIGHTS[i] * r[i];
-    return { rates: r, score: Math.round((1 - solved) * 1000) / 10 };
+    return { rates: r, score: ladderScore(r) };
   }
   // Bands on the 0–100 score. Easy: the clear-taker mostly gets through.
   // Hard: even the planner usually fails without really reading the board.
   function skillBand(score) { return score >= 62 ? 'Hard' : score >= 30 ? 'Medium' : 'Easy'; }
 
   var api = { solutionKey: solutionKey, countSolutions: countSolutions, isJammed: isJammed, carelessRate: carelessRate, bandFor: bandFor, instantWinExists: instantWinExists,
-    skillRating: skillRating, skillBand: skillBand, ladderRate: ladderRate };
+    skillRating: skillRating, skillBand: skillBand, ladderRate: ladderRate, ladderRateLose: ladderRateLose };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ANALYSIS = api;
 })(typeof window !== 'undefined' ? window : this);

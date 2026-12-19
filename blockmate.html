@@ -591,11 +591,11 @@
       font-weight: 700; font-size: 10.5px; padding: 7px 0; border-radius: 8px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       transition: background 120ms ease, color 120ms ease;
     }
-    .vtab.active { background: rgba(76,201,240,0.16); color: var(--accent); flex: 0 0 auto; }
+    .vtab.active { background: rgba(76,201,240,0.16); color: var(--accent); } /* same flex as the others: picking a tab must not move its neighbours */
     .vtabs .preset-select { flex: 0 0 auto; margin-left: -2px; }
     /* Duel: everything on one line — mode · New · variants · clock. The level bar is not used there. */
     /* Duel has no level list: the row keeps only ⌂ and ⚙ at its two ends. */
-    #app.duel .levelbar > :not(#homeBtn):not(#settingsBtn):not(.modecol) { display: none; }
+    #app.duel .levelbar > :not(#homeBtn):not(#settingsBtn):not(.modecol):not(.scoring-seg) { display: none; }
     #app.duel .status { display: none; } /* the bar says whose move; results have a card */
     #app.duel .controls { gap: 4px; }
     #app.duel .vtabs { padding: 2px; gap: 1px; }
@@ -604,7 +604,37 @@
     .ct-head span { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; text-align: center; }
     .ct-name { font-size: 11px; font-weight: 700; color: var(--text); }
     .ct-cell { padding: 7px 2px; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .vcount { font-size: 8.5px; vertical-align: top; margin-left: 1px; opacity: 0.9; font-weight: 800; }
+    .vcount { font-size: 0.86em; opacity: 0.85; font-weight: 700; }
+    /* ---- Duel scoring: the Points / Sudden death switch, points, shadows ---- */
+    .scoring-seg[hidden] { display: none; }
+    .scoring-seg .segbtn { padding: 6px 9px; font-size: 11px; white-space: nowrap; }
+    .scoring-seg.na { opacity: 0.45; }
+    .online-recent .scoring-seg, .online-row .scoring-seg { margin-left: auto; }
+    .online-row .scoring-seg + .ctrl { margin-left: 0; }
+    .duel-side { position: relative; }
+    .duelbar.pts .duel-score::after { content: 'pts'; margin-left: 2px; font-size: 8px; font-weight: 700; color: var(--muted); }
+    .duelbar.pts { gap: 4px; padding-left: 6px; padding-right: 6px; }
+    .duelbar.pts .duel-side { gap: 4px; padding-left: 5px; padding-right: 5px; }
+    .duelbar.pts .duel-clock { font-size: 15.5px; }
+    @media (max-width: 380px) { .duelbar.pts .duel-score::after { content: none; } }
+    @media (max-width: 340px) { #app.duel .vtab { font-size: 9px; letter-spacing: -0.2px; } #app.duel .controls { gap: 3px; } .duelbar.pts .duel-clock { font-size: 14px; } .duelbar.pts .duel-name { font-size: 9px; letter-spacing: 0; } .duelbar.pts .duel-turn { font-size: 10px; } }
+    .pt-delta { position: absolute; top: -6px; left: 50%; font-size: 14px; font-weight: 900; pointer-events: none; animation: ptDelta 1050ms ease-out forwards; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+    .pt-delta.up { color: #80ed99; } .pt-delta.down { color: #ff5d8f; }
+    @keyframes ptDelta { 0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); } 18% { opacity: 1; transform: translate(-50%, -4px) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -22px) scale(1); } }
+    .cell.shadow { outline: 2px dashed var(--sh); outline-offset: -4px; }
+    .tray-piece.shadowed .pcell.on { outline: 1.5px dashed var(--sh); outline-offset: -2px; box-shadow: none; }
+    /* ---- Random + the difficulty menu on the chip ---- */
+    #diffTag { cursor: pointer; }
+    #diffTag::after { content: ' \25BE'; opacity: 0.7; }
+    .diff-menu { position: fixed; z-index: 30; min-width: 190px; padding: 6px; border-radius: 12px; background: var(--panel); border: 1px solid var(--grid-line); box-shadow: 0 14px 34px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 2px; }
+    .diff-menu[hidden] { display: none; }
+    .dm-title { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 6px; }
+    .dm-opt { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 8px; border: none; border-radius: 8px; background: transparent; color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+    .dm-opt:hover { background: var(--panel-hi); }
+    .dm-tick { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--grid-line); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: var(--on-accent); flex: 0 0 auto; }
+    .dm-opt.on .dm-tick { background: var(--accent); border-color: var(--accent); }
+    .dm-opt small { margin-left: auto; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    @media (max-width: 380px) { .controls { gap: 4px; } .controls > button.ctrl:not(.compact) { font-size: 11px; padding-left: 0; padding-right: 0; } }
     button.ctrl.mode-btn, button.ctrl.clock-btn { padding: 8px 7px; font-size: 11px; white-space: nowrap; }
     button.ctrl.clock-btn { font-variant-numeric: tabular-nums; }
     @media (max-width: 400px) { button.ctrl.mode-btn, button.ctrl.clock-btn { padding: 8px 5px; font-size: 10.5px; } #app.duel .vtab { font-size: 10px; } }
@@ -842,6 +872,7 @@
         <select id="clockSelect" class="clock-select" title="Time per player for the whole game" hidden></select>
         <select id="incSelect" class="clock-select" title="Seconds added to your clock after every move" hidden></select>
         <span class="modecol"><span id="modeName" class="modename"></span><span id="diffTag" class="leveltag">Easy</span></span>
+        <div class="seg scoring-seg" id="scoringSeg" hidden><button class="segbtn" type="button" data-scoring="points" title="A right move is +2, a wrong move is −1 and the game goes on">Points</button><button class="segbtn" type="button" data-scoring="sudden" title="The first wrong move loses">Sudden death</button></div>
         <button class="toggle-btn" id="settingsBtn" title="Settings">⚙<span class="badge" id="inboxBadge" hidden></span></button>
       </div>
       <div class="online" id="onlinePanel" hidden>
@@ -882,6 +913,7 @@
         <option value="25">25</option><option value="30">30</option><option value="35">35</option>
       </select>
       <button class="ctrl" id="nextBtn">Next ›</button>
+      <button class="ctrl" id="randomBtn" title="Jump to a random open level — pick the difficulties from the chip beside the gear">Random</button>
       <button class="ctrl assist" id="hintBtn">Hint</button>
       <button class="ctrl assist" id="solveBtn">Solve</button>
       <button class="ctrl compact clock-btn" id="clockBtn" hidden title="Time per player and increment per move">⏱ 60s</button>
@@ -1206,7 +1238,7 @@
 
   
 
-  <script>window.BM_BUILD_DATE = "2026-12-14";</script>
+  <script>window.BM_BUILD_DATE = "2026-12-19";</script>
   <script>
 (()=>{function e(e,t,n,r){Object.defineProperty(e,t,{get:n,set:r,enumerable:!0,configurable:!0})}function t(e){return e&&e.__esModule?e.default:e}class n{constructor(){this.chunkedMTU=16300,this._dataCount=1,this.chunk=e=>{let t=[],n=e.byteLength,r=Math.ceil(n/this.chunkedMTU),i=0,s=0;for(;s<n;){let o=Math.min(n,s+this.chunkedMTU),a=e.slice(s,o),c={__peerData:this._dataCount,n:i,data:a,total:r};t.push(c),s=o,i++}return this._dataCount++,t}}}class r{append_buffer(e){this.flush(),this._parts.push(e)}append(e){this._pieces.push(e)}flush(){if(this._pieces.length>0){let e=new Uint8Array(this._pieces);this._parts.push(e),this._pieces=[]}}toArrayBuffer(){let e=[];for(let t of this._parts)e.push(t);return function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e){let e=new Uint8Array(t.buffer,t.byteOffset,t.byteLength);n.set(e,r),r+=t.byteLength}return n}(e).buffer}constructor(){this.encoder=new TextEncoder,this._pieces=[],this._parts=[]}}function i(e){return new o(e).unpack()}function s(e){let t=new a,n=t.pack(e);return n instanceof Promise?n.then(()=>t.getBuffer()):t.getBuffer()}class o{unpack(){let e,t=this.unpack_uint8();if(t<128)return t;if((224^t)<32)return(224^t)-32;if((e=160^t)<=15)return this.unpack_raw(e);if((e=176^t)<=15)return this.unpack_string(e);if((e=144^t)<=15)return this.unpack_array(e);if((e=128^t)<=15)return this.unpack_map(e);switch(t){case 192:return null;case 193:case 212:case 213:case 214:case 215:return;case 194:return!1;case 195:return!0;case 202:return this.unpack_float();case 203:return this.unpack_double();case 204:return this.unpack_uint8();case 205:return this.unpack_uint16();case 206:return this.unpack_uint32();case 207:return this.unpack_uint64();case 208:return this.unpack_int8();case 209:return this.unpack_int16();case 210:return this.unpack_int32();case 211:return this.unpack_int64();case 216:return e=this.unpack_uint16(),this.unpack_string(e);case 217:return e=this.unpack_uint32(),this.unpack_string(e);case 218:return e=this.unpack_uint16(),this.unpack_raw(e);case 219:return e=this.unpack_uint32(),this.unpack_raw(e);case 220:return e=this.unpack_uint16(),this.unpack_array(e);case 221:return e=this.unpack_uint32(),this.unpack_array(e);case 222:return e=this.unpack_uint16(),this.unpack_map(e);case 223:return e=this.unpack_uint32(),this.unpack_map(e)}}unpack_uint8(){let e=255&this.dataView[this.index];return this.index++,e}unpack_uint16(){let e=this.read(2),t=(255&e[0])*256+(255&e[1]);return this.index+=2,t}unpack_uint32(){let e=this.read(4),t=((256*e[0]+e[1])*256+e[2])*256+e[3];return this.index+=4,t}unpack_uint64(){let e=this.read(8),t=((((((256*e[0]+e[1])*256+e[2])*256+e[3])*256+e[4])*256+e[5])*256+e[6])*256+e[7];return this.index+=8,t}unpack_int8(){let e=this.unpack_uint8();return e<128?e:e-256}unpack_int16(){let e=this.unpack_uint16();return e<32768?e:e-65536}unpack_int32(){let e=this.unpack_uint32();return e<0x80000000?e:e-0x100000000}unpack_int64(){let e=this.unpack_uint64();return e<0x8000000000000000?e:e-0xffffffffffffffff}unpack_raw(e){if(this.length<this.index+e)throw Error(`BinaryPackFailure: index is out of range ${this.index} ${e} ${this.length}`);let t=this.dataBuffer.slice(this.index,this.index+e);return this.index+=e,t}unpack_string(e){let t,n,r=this.read(e),i=0,s="";for(;i<e;)(t=r[i])<160?(n=t,i++):(192^t)<32?(n=(31&t)<<6|63&r[i+1],i+=2):(224^t)<16?(n=(15&t)<<12|(63&r[i+1])<<6|63&r[i+2],i+=3):(n=(7&t)<<18|(63&r[i+1])<<12|(63&r[i+2])<<6|63&r[i+3],i+=4),s+=String.fromCodePoint(n);return this.index+=e,s}unpack_array(e){let t=Array(e);for(let n=0;n<e;n++)t[n]=this.unpack();return t}unpack_map(e){let t={};for(let n=0;n<e;n++)t[this.unpack()]=this.unpack();return t}unpack_float(){let e=this.unpack_uint32();return(0==e>>31?1:-1)*(8388607&e|8388608)*2**((e>>23&255)-127-23)}unpack_double(){let e=this.unpack_uint32(),t=this.unpack_uint32(),n=(e>>20&2047)-1023;return(0==e>>31?1:-1)*((1048575&e|1048576)*2**(n-20)+t*2**(n-52))}read(e){let t=this.index;if(t+e<=this.length)return this.dataView.subarray(t,t+e);throw Error("BinaryPackFailure: read index out of range")}constructor(e){this.index=0,this.dataBuffer=e,this.dataView=new Uint8Array(this.dataBuffer),this.length=this.dataBuffer.byteLength}}class a{getBuffer(){return this._bufferBuilder.toArrayBuffer()}pack(e){if("string"==typeof e)this.pack_string(e);else if("number"==typeof e)Math.floor(e)===e?this.pack_integer(e):this.pack_double(e);else if("boolean"==typeof e)!0===e?this._bufferBuilder.append(195):!1===e&&this._bufferBuilder.append(194);else if(void 0===e)this._bufferBuilder.append(192);else if("object"==typeof e)if(null===e)this._bufferBuilder.append(192);else{let t=e.constructor;if(e instanceof Array){let t=this.pack_array(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else if(e instanceof ArrayBuffer)this.pack_bin(new Uint8Array(e));else if("BYTES_PER_ELEMENT"in e)this.pack_bin(new Uint8Array(e.buffer,e.byteOffset,e.byteLength));else if(e instanceof Date)this.pack_string(e.toString());else if(e instanceof Blob)return e.arrayBuffer().then(e=>{this.pack_bin(new Uint8Array(e)),this._bufferBuilder.flush()});else if(t==Object||t.toString().startsWith("class")){let t=this.pack_object(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else throw Error(`Type "${t.toString()}" not yet supported`)}else throw Error(`Type "${typeof e}" not yet supported`);this._bufferBuilder.flush()}pack_bin(e){let t=e.length;if(t<=15)this.pack_uint8(160+t);else if(t<=65535)this._bufferBuilder.append(218),this.pack_uint16(t);else if(t<=0xffffffff)this._bufferBuilder.append(219),this.pack_uint32(t);else throw Error("Invalid length");this._bufferBuilder.append_buffer(e)}pack_string(e){let t=this._textEncoder.encode(e),n=t.length;if(n<=15)this.pack_uint8(176+n);else if(n<=65535)this._bufferBuilder.append(216),this.pack_uint16(n);else if(n<=0xffffffff)this._bufferBuilder.append(217),this.pack_uint32(n);else throw Error("Invalid length");this._bufferBuilder.append_buffer(t)}pack_array(e){let t=e.length;if(t<=15)this.pack_uint8(144+t);else if(t<=65535)this._bufferBuilder.append(220),this.pack_uint16(t);else if(t<=0xffffffff)this._bufferBuilder.append(221),this.pack_uint32(t);else throw Error("Invalid length");let n=r=>{if(r<t){let t=this.pack(e[r]);return t instanceof Promise?t.then(()=>n(r+1)):n(r+1)}};return n(0)}pack_integer(e){if(e>=-32&&e<=127)this._bufferBuilder.append(255&e);else if(e>=0&&e<=255)this._bufferBuilder.append(204),this.pack_uint8(e);else if(e>=-128&&e<=127)this._bufferBuilder.append(208),this.pack_int8(e);else if(e>=0&&e<=65535)this._bufferBuilder.append(205),this.pack_uint16(e);else if(e>=-32768&&e<=32767)this._bufferBuilder.append(209),this.pack_int16(e);else if(e>=0&&e<=0xffffffff)this._bufferBuilder.append(206),this.pack_uint32(e);else if(e>=-0x80000000&&e<=0x7fffffff)this._bufferBuilder.append(210),this.pack_int32(e);else if(e>=-0x8000000000000000&&e<=0x8000000000000000)this._bufferBuilder.append(211),this.pack_int64(e);else if(e>=0&&e<=0xffffffffffffffff)this._bufferBuilder.append(207),this.pack_uint64(e);else throw Error("Invalid integer")}pack_double(e){let t=0;e<0&&(t=1,e=-e);let n=Math.floor(Math.log(e)/Math.LN2),r=Math.floor((e/2**n-1)*0x10000000000000),i=t<<31|n+1023<<20|r/0x100000000&1048575;this._bufferBuilder.append(203),this.pack_int32(i),this.pack_int32(r%0x100000000)}pack_object(e){let t=Object.keys(e),n=t.length;if(n<=15)this.pack_uint8(128+n);else if(n<=65535)this._bufferBuilder.append(222),this.pack_uint16(n);else if(n<=0xffffffff)this._bufferBuilder.append(223),this.pack_uint32(n);else throw Error("Invalid length");let r=n=>{if(n<t.length){let i=t[n];if(e.hasOwnProperty(i)){this.pack(i);let t=this.pack(e[i]);if(t instanceof Promise)return t.then(()=>r(n+1))}return r(n+1)}};return r(0)}pack_uint8(e){this._bufferBuilder.append(e)}pack_uint16(e){this._bufferBuilder.append(e>>8),this._bufferBuilder.append(255&e)}pack_uint32(e){let t=0|e;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t)}pack_uint64(e){let t=e/0x100000000,n=e%0x100000000;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((0xff000000&n)>>>24),this._bufferBuilder.append((0xff0000&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}pack_int8(e){this._bufferBuilder.append(255&e)}pack_int16(e){this._bufferBuilder.append((65280&e)>>8),this._bufferBuilder.append(255&e)}pack_int32(e){this._bufferBuilder.append(e>>>24&255),this._bufferBuilder.append((0xff0000&e)>>>16),this._bufferBuilder.append((65280&e)>>>8),this._bufferBuilder.append(255&e)}pack_int64(e){let t=Math.floor(e/0x100000000),n=e%0x100000000;this._bufferBuilder.append((0xff000000&t)>>>24),this._bufferBuilder.append((0xff0000&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((0xff000000&n)>>>24),this._bufferBuilder.append((0xff0000&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}constructor(){this._bufferBuilder=new r,this._textEncoder=new TextEncoder}}"use strict";let c=!0,p=!0;function d(e,t,n){let r=e.match(t);return r&&r.length>=n&&parseInt(r[n],10)}function l(e,t,n){if(!e.RTCPeerConnection)return;let r=e.RTCPeerConnection.prototype,i=r.addEventListener;r.addEventListener=function(e,r){if(e!==t)return i.apply(this,arguments);let s=e=>{let t=n(e);t&&(r.handleEvent?r.handleEvent(t):r(t))};return this._eventMap=this._eventMap||{},this._eventMap[t]||(this._eventMap[t]=new Map),this._eventMap[t].set(r,s),i.apply(this,[e,s])};let s=r.removeEventListener;r.removeEventListener=function(e,n){if(e!==t||!this._eventMap||!this._eventMap[t]||!this._eventMap[t].has(n))return s.apply(this,arguments);let r=this._eventMap[t].get(n);return this._eventMap[t].delete(n),0===this._eventMap[t].size&&delete this._eventMap[t],0===Object.keys(this._eventMap).length&&delete this._eventMap,s.apply(this,[e,r])},Object.defineProperty(r,"on"+t,{get(){return this["_on"+t]},set(e){this["_on"+t]&&(this.removeEventListener(t,this["_on"+t]),delete this["_on"+t]),e&&this.addEventListener(t,this["_on"+t]=e)},enumerable:!0,configurable:!0})}function h(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(c=e,e?"adapter.js logging disabled":"adapter.js logging enabled")}function u(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(p=!e,"adapter.js deprecation warnings "+(e?"disabled":"enabled"))}function f(){"object"==typeof window&&(c||"undefined"!=typeof console&&"function"==typeof console.log&&console.log.apply(console,arguments))}function m(e,t){p&&console.warn(e+" is deprecated, please use "+t+" instead.")}function _(e){return"[object Object]"===Object.prototype.toString.call(e)}function g(e,t,n){let r=n?"outbound-rtp":"inbound-rtp",i=new Map;if(null===t)return i;let s=[];return e.forEach(e=>{"track"===e.type&&e.trackIdentifier===t.id&&s.push(e)}),s.forEach(t=>{e.forEach(n=>{n.type===r&&n.trackId===t.id&&function e(t,n,r){!n||r.has(n.id)||(r.set(n.id,n),Object.keys(n).forEach(i=>{i.endsWith("Id")?e(t,t.get(n[i]),r):i.endsWith("Ids")&&n[i].forEach(n=>{e(t,t.get(n),r)})}))}(e,n,i)})}),i}"use strict";var y={};function C(e,t){let n=e&&e.navigator;if(!n.mediaDevices)return;let r=function(e){if("object"!=typeof e||e.mandatory||e.optional)return e;let t={};return Object.keys(e).forEach(n=>{if("require"===n||"advanced"===n||"mediaSource"===n)return;let r="object"==typeof e[n]?e[n]:{ideal:e[n]};void 0!==r.exact&&"number"==typeof r.exact&&(r.min=r.max=r.exact);let i=function(e,t){return e?e+t.charAt(0).toUpperCase()+t.slice(1):"deviceId"===t?"sourceId":t};if(void 0!==r.ideal){t.optional=t.optional||[];let e={};"number"==typeof r.ideal?(e[i("min",n)]=r.ideal,t.optional.push(e),(e={})[i("max",n)]=r.ideal):e[i("",n)]=r.ideal,t.optional.push(e)}void 0!==r.exact&&"number"!=typeof r.exact?(t.mandatory=t.mandatory||{},t.mandatory[i("",n)]=r.exact):["min","max"].forEach(e=>{void 0!==r[e]&&(t.mandatory=t.mandatory||{},t.mandatory[i(e,n)]=r[e])})}),e.advanced&&(t.optional=(t.optional||[]).concat(e.advanced)),t},i=function(e,i){if(t.version>=61)return i(e);if((e=JSON.parse(JSON.stringify(e)))&&"object"==typeof e.audio){let t=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])};t((e=JSON.parse(JSON.stringify(e))).audio,"autoGainControl","googAutoGainControl"),t(e.audio,"noiseSuppression","googNoiseSuppression"),e.audio=r(e.audio)}if(e&&"object"==typeof e.video){let s=e.video.facingMode;s=s&&("object"==typeof s?s:{ideal:s});let o=t.version<66;if(s&&("user"===s.exact||"environment"===s.exact||"user"===s.ideal||"environment"===s.ideal)&&!(n.mediaDevices.getSupportedConstraints&&n.mediaDevices.getSupportedConstraints().facingMode&&!o)){let t;if(delete e.video.facingMode,"environment"===s.exact||"environment"===s.ideal?t=["back","rear"]:("user"===s.exact||"user"===s.ideal)&&(t=["front"]),t)return n.mediaDevices.enumerateDevices().then(n=>{let o=(n=n.filter(e=>"videoinput"===e.kind)).find(e=>t.some(t=>e.label.toLowerCase().includes(t)));return!o&&n.length&&t.includes("back")&&(o=n[n.length-1]),o&&(e.video.deviceId=s.exact?{exact:o.deviceId}:{ideal:o.deviceId}),e.video=r(e.video),f("chrome: "+JSON.stringify(e)),i(e)})}e.video=r(e.video)}return f("chrome: "+JSON.stringify(e)),i(e)},s=function(e){return t.version>=64?e:{name:({PermissionDeniedError:"NotAllowedError",PermissionDismissedError:"NotAllowedError",InvalidStateError:"NotAllowedError",DevicesNotFoundError:"NotFoundError",ConstraintNotSatisfiedError:"OverconstrainedError",TrackStartError:"NotReadableError",MediaDeviceFailedDueToShutdown:"NotAllowedError",MediaDeviceKillSwitchOn:"NotAllowedError",TabCaptureError:"AbortError",ScreenCaptureError:"AbortError",DeviceCaptureError:"AbortError"})[e.name]||e.name,message:e.message,constraint:e.constraint||e.constraintName,toString(){return this.name+(this.message&&": ")+this.message}}};if(n.getUserMedia=(function(e,t,r){i(e,e=>{n.webkitGetUserMedia(e,t,e=>{r&&r(s(e))})})}).bind(n),n.mediaDevices.getUserMedia){let e=n.mediaDevices.getUserMedia.bind(n.mediaDevices);n.mediaDevices.getUserMedia=function(t){return i(t,t=>e(t).then(e=>{if(t.audio&&!e.getAudioTracks().length||t.video&&!e.getVideoTracks().length)throw e.getTracks().forEach(e=>{e.stop()}),new DOMException("","NotFoundError");return e},e=>Promise.reject(s(e))))}}}"use strict";function v(e){e.MediaStream=e.MediaStream||e.webkitMediaStream}function b(e){if("object"!=typeof e||!e.RTCPeerConnection||"ontrack"in e.RTCPeerConnection.prototype)l(e,"track",e=>(e.transceiver||Object.defineProperty(e,"transceiver",{value:{receiver:e.receiver}}),e));else{Object.defineProperty(e.RTCPeerConnection.prototype,"ontrack",{get(){return this._ontrack},set(e){this._ontrack&&this.removeEventListener("track",this._ontrack),this.addEventListener("track",this._ontrack=e)},enumerable:!0,configurable:!0});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){return this._ontrackpoly||(this._ontrackpoly=t=>{t.stream.addEventListener("addtrack",n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.track.id):{track:n.track};let i=new Event("track");i.track=n.track,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)}),t.stream.getTracks().forEach(n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.id):{track:n};let i=new Event("track");i.track=n,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)})},this.addEventListener("addstream",this._ontrackpoly)),t.apply(this,arguments)}}}function T(e){if("object"==typeof e&&e.RTCPeerConnection&&!("getSenders"in e.RTCPeerConnection.prototype)&&"createDTMFSender"in e.RTCPeerConnection.prototype){let t=function(e,t){return{track:t,get dtmf(){return void 0===this._dtmf&&("audio"===t.kind?this._dtmf=e.createDTMFSender(t):this._dtmf=null),this._dtmf},_pc:e}};if(!e.RTCPeerConnection.prototype.getSenders){e.RTCPeerConnection.prototype.getSenders=function(){return this._senders=this._senders||[],this._senders.slice()};let n=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,r){let i=n.apply(this,arguments);return i||(i=t(this,e),this._senders.push(i)),i};let r=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){r.apply(this,arguments);let t=this._senders.indexOf(e);-1!==t&&this._senders.splice(t,1)}}let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._senders=this._senders||[],n.apply(this,[e]),e.getTracks().forEach(e=>{this._senders.push(t(this,e))})};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){this._senders=this._senders||[],r.apply(this,[e]),e.getTracks().forEach(e=>{let t=this._senders.find(t=>t.track===e);t&&this._senders.splice(this._senders.indexOf(t),1)})}}else if("object"==typeof e&&e.RTCPeerConnection&&"getSenders"in e.RTCPeerConnection.prototype&&"createDTMFSender"in e.RTCPeerConnection.prototype&&e.RTCRtpSender&&!("dtmf"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e},Object.defineProperty(e.RTCRtpSender.prototype,"dtmf",{get(){return void 0===this._dtmf&&("audio"===this.track.kind?this._dtmf=this._pc.createDTMFSender(this.track):this._dtmf=null),this._dtmf}})}}function S(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender&&e.RTCRtpReceiver))return;if(!("getStats"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>g(t,e.track,!0))}}if(!("getStats"in e.RTCRtpReceiver.prototype)){let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),l(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>g(t,e.track,!1))}}if(!("getStats"in e.RTCRtpSender.prototype&&"getStats"in e.RTCRtpReceiver.prototype))return;let t=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){if(arguments.length>0&&arguments[0]instanceof e.MediaStreamTrack){let e,t,n,r=arguments[0];return(this.getSenders().forEach(t=>{t.track===r&&(e?n=!0:e=t)}),this.getReceivers().forEach(e=>(e.track===r&&(t?n=!0:t=e),e.track===r)),n||e&&t)?Promise.reject(new DOMException("There are more than one sender or receiver for the track.","InvalidAccessError")):e?e.getStats():t?t.getStats():Promise.reject(new DOMException("There is no sender or receiver for the track.","InvalidAccessError"))}return t.apply(this,arguments)}}function k(e){e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},Object.keys(this._shimmedLocalStreams).map(e=>this._shimmedLocalStreams[e][0])};let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,n){if(!n)return t.apply(this,arguments);this._shimmedLocalStreams=this._shimmedLocalStreams||{};let r=t.apply(this,arguments);return this._shimmedLocalStreams[n.id]?-1===this._shimmedLocalStreams[n.id].indexOf(r)&&this._shimmedLocalStreams[n.id].push(r):this._shimmedLocalStreams[n.id]=[n,r],r};let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._shimmedLocalStreams=this._shimmedLocalStreams||{},e.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")});let t=this.getSenders();n.apply(this,arguments);let r=this.getSenders().filter(e=>-1===t.indexOf(e));this._shimmedLocalStreams[e.id]=[e].concat(r)};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},delete this._shimmedLocalStreams[e.id],r.apply(this,arguments)};let i=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},e&&Object.keys(this._shimmedLocalStreams).forEach(t=>{let n=this._shimmedLocalStreams[t].indexOf(e);-1!==n&&this._shimmedLocalStreams[t].splice(n,1),1===this._shimmedLocalStreams[t].length&&delete this._shimmedLocalStreams[t]}),i.apply(this,arguments)}}function R(e,t){if(!e.RTCPeerConnection)return;if(e.RTCPeerConnection.prototype.addTrack&&t.version>=65)return k(e);let n=e.RTCPeerConnection.prototype.getLocalStreams;e.RTCPeerConnection.prototype.getLocalStreams=function(){let e=n.apply(this);return this._reverseStreams=this._reverseStreams||{},e.map(e=>this._reverseStreams[e.id])};let r=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(t){if(this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},t.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")}),!this._reverseStreams[t.id]){let n=new e.MediaStream(t.getTracks());this._streams[t.id]=n,this._reverseStreams[n.id]=t,t=n}r.apply(this,[t])};let i=e.RTCPeerConnection.prototype.removeStream;function s(e,t){let n=t.sdp;return Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(i.id,"g"),r.id)}),new RTCSessionDescription({type:t.type,sdp:n})}e.RTCPeerConnection.prototype.removeStream=function(e){this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},i.apply(this,[this._streams[e.id]||e]),delete this._reverseStreams[this._streams[e.id]?this._streams[e.id].id:e.id],delete this._streams[e.id]},e.RTCPeerConnection.prototype.addTrack=function(t,n){if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");let r=[].slice.call(arguments,1);if(1!==r.length||!r[0].getTracks().find(e=>e===t))throw new DOMException("The adapter.js addTrack polyfill only supports a single  stream which is associated with the specified track.","NotSupportedError");if(this.getSenders().find(e=>e.track===t))throw new DOMException("Track already exists.","InvalidAccessError");this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{};let i=this._streams[n.id];if(i)i.addTrack(t),Promise.resolve().then(()=>{this.dispatchEvent(new Event("negotiationneeded"))});else{let r=new e.MediaStream([t]);this._streams[n.id]=r,this._reverseStreams[r.id]=n,this.addStream(r)}return this.getSenders().find(e=>e.track===t)},["createOffer","createAnswer"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){let e=arguments,t=arguments.length&&"function"==typeof arguments[0];return t?n.apply(this,[t=>{let n=s(this,t);e[0].apply(null,[n])},t=>{e[1]&&e[1].apply(null,t)},arguments[2]]):n.apply(this,arguments).then(e=>s(this,e))}})[t]});let o=e.RTCPeerConnection.prototype.setLocalDescription;e.RTCPeerConnection.prototype.setLocalDescription=function(){var e,t;let n;return arguments.length&&arguments[0].type?(arguments[0]=(e=this,t=arguments[0],n=t.sdp,Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(r.id,"g"),i.id)}),new RTCSessionDescription({type:t.type,sdp:n})),o.apply(this,arguments)):o.apply(this,arguments)};let a=Object.getOwnPropertyDescriptor(e.RTCPeerConnection.prototype,"localDescription");Object.defineProperty(e.RTCPeerConnection.prototype,"localDescription",{get(){let e=a.get.apply(this);return""===e.type?e:s(this,e)}}),e.RTCPeerConnection.prototype.removeTrack=function(e){let t;if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");if(!e._pc)throw new DOMException("Argument 1 of RTCPeerConnection.removeTrack does not implement interface RTCRtpSender.","TypeError");if(e._pc!==this)throw new DOMException("Sender was not created by this connection.","InvalidAccessError");this._streams=this._streams||{},Object.keys(this._streams).forEach(n=>{this._streams[n].getTracks().find(t=>e.track===t)&&(t=this._streams[n])}),t&&(1===t.getTracks().length?this.removeStream(this._reverseStreams[t.id]):t.removeTrack(e.track),this.dispatchEvent(new Event("negotiationneeded")))}}function P(e,t){!e.RTCPeerConnection&&e.webkitRTCPeerConnection&&(e.RTCPeerConnection=e.webkitRTCPeerConnection),e.RTCPeerConnection&&t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]})}function w(e,t){l(e,"negotiationneeded",e=>{let n=e.target;if(!(t.version<72)&&(!n.getConfiguration||"plan-b"!==n.getConfiguration().sdpSemantics)||"stable"===n.signalingState)return e})}"use strict";e(y,"shimMediaStream",()=>v),e(y,"shimOnTrack",()=>b),e(y,"shimGetSendersWithDtmf",()=>T),e(y,"shimSenderReceiverGetStats",()=>S),e(y,"shimAddTrackRemoveTrackWithNative",()=>k),e(y,"shimAddTrackRemoveTrack",()=>R),e(y,"shimPeerConnection",()=>P),e(y,"fixNegotiationNeeded",()=>w),e(y,"shimGetUserMedia",()=>C);var E={};function x(e,t){let n=e&&e.navigator,r=e&&e.MediaStreamTrack;if(n.getUserMedia=function(e,t,r){m("navigator.getUserMedia","navigator.mediaDevices.getUserMedia"),n.mediaDevices.getUserMedia(e).then(t,r)},!(t.version>55&&"autoGainControl"in n.mediaDevices.getSupportedConstraints())){let e=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])},t=n.mediaDevices.getUserMedia.bind(n.mediaDevices);if(n.mediaDevices.getUserMedia=function(n){return"object"==typeof n&&"object"==typeof n.audio&&(e((n=JSON.parse(JSON.stringify(n))).audio,"autoGainControl","mozAutoGainControl"),e(n.audio,"noiseSuppression","mozNoiseSuppression")),t(n)},r&&r.prototype.getSettings){let t=r.prototype.getSettings;r.prototype.getSettings=function(){let n=t.apply(this,arguments);return e(n,"mozAutoGainControl","autoGainControl"),e(n,"mozNoiseSuppression","noiseSuppression"),n}}if(r&&r.prototype.applyConstraints){let t=r.prototype.applyConstraints;r.prototype.applyConstraints=function(n){return"audio"===this.kind&&"object"==typeof n&&(e(n=JSON.parse(JSON.stringify(n)),"autoGainControl","mozAutoGainControl"),e(n,"noiseSuppression","mozNoiseSuppression")),t.apply(this,[n])}}}}"use strict";function D(e,t){e.navigator.mediaDevices&&"getDisplayMedia"in e.navigator.mediaDevices||e.navigator.mediaDevices&&(e.navigator.mediaDevices.getDisplayMedia=function(n){if(!(n&&n.video)){let e=new DOMException("getDisplayMedia without video constraints is undefined");return e.name="NotFoundError",e.code=8,Promise.reject(e)}return!0===n.video?n.video={mediaSource:t}:n.video.mediaSource=t,e.navigator.mediaDevices.getUserMedia(n)})}"use strict";function I(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function M(e,t){if("object"!=typeof e||!(e.RTCPeerConnection||e.mozRTCPeerConnection))return;!e.RTCPeerConnection&&e.mozRTCPeerConnection&&(e.RTCPeerConnection=e.mozRTCPeerConnection),t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]});let n={inboundrtp:"inbound-rtp",outboundrtp:"outbound-rtp",candidatepair:"candidate-pair",localcandidate:"local-candidate",remotecandidate:"remote-candidate"},r=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){let[e,i,s]=arguments;return r.apply(this,[e||null]).then(e=>{if(t.version<53&&!i)try{e.forEach(e=>{e.type=n[e.type]||e.type})}catch(t){if("TypeError"!==t.name)throw t;e.forEach((t,r)=>{e.set(r,Object.assign({},t,{type:n[t.type]||t.type}))})}return e}).then(i,s)}}function O(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpSender.prototype)return;let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){return this.track?this._pc.getStats(this.track):Promise.resolve(new Map)}}function L(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpReceiver.prototype)return;let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),l(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){return this._pc.getStats(this.track)}}function A(e){!e.RTCPeerConnection||"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){m("removeStream","removeTrack"),this.getSenders().forEach(t=>{t.track&&e.getTracks().includes(t.track)&&this.removeTrack(t)})})}function j(e){e.DataChannel&&!e.RTCDataChannel&&(e.RTCDataChannel=e.DataChannel)}function B(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.addTransceiver;t&&(e.RTCPeerConnection.prototype.addTransceiver=function(){this.setParametersPromises=[];let e=arguments[1]&&arguments[1].sendEncodings;void 0===e&&(e=[]);let n=(e=[...e]).length>0;n&&e.forEach(e=>{if("rid"in e&&!/^[a-z0-9]{0,16}$/i.test(e.rid))throw TypeError("Invalid RID value provided.");if("scaleResolutionDownBy"in e&&!(parseFloat(e.scaleResolutionDownBy)>=1))throw RangeError("scale_resolution_down_by must be >= 1.0");if("maxFramerate"in e&&!(parseFloat(e.maxFramerate)>=0))throw RangeError("max_framerate must be >= 0.0")});let r=t.apply(this,arguments);if(n){let{sender:t}=r,n=t.getParameters();"encodings"in n&&(1!==n.encodings.length||0!==Object.keys(n.encodings[0]).length)||(n.encodings=e,t.sendEncodings=e,this.setParametersPromises.push(t.setParameters(n).then(()=>{delete t.sendEncodings}).catch(()=>{delete t.sendEncodings})))}return r})}function U(e){if(!("object"==typeof e&&e.RTCRtpSender))return;let t=e.RTCRtpSender.prototype.getParameters;t&&(e.RTCRtpSender.prototype.getParameters=function(){let e=t.apply(this,arguments);return"encodings"in e||(e.encodings=[].concat(this.sendEncodings||[{}])),e})}function F(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}function N(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createAnswer;e.RTCPeerConnection.prototype.createAnswer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}"use strict";e(E,"shimOnTrack",()=>I),e(E,"shimPeerConnection",()=>M),e(E,"shimSenderGetStats",()=>O),e(E,"shimReceiverGetStats",()=>L),e(E,"shimRemoveStream",()=>A),e(E,"shimRTCDataChannel",()=>j),e(E,"shimAddTransceiver",()=>B),e(E,"shimGetParameters",()=>U),e(E,"shimCreateOffer",()=>F),e(E,"shimCreateAnswer",()=>N),e(E,"shimGetUserMedia",()=>x),e(E,"shimGetDisplayMedia",()=>D);var z={};function $(e){if("object"==typeof e&&e.RTCPeerConnection){if("getLocalStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._localStreams||(this._localStreams=[]),this._localStreams}),!("addStream"in e.RTCPeerConnection.prototype)){let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addStream=function(e){this._localStreams||(this._localStreams=[]),this._localStreams.includes(e)||this._localStreams.push(e),e.getAudioTracks().forEach(n=>t.call(this,n,e)),e.getVideoTracks().forEach(n=>t.call(this,n,e))},e.RTCPeerConnection.prototype.addTrack=function(e,...n){return n&&n.forEach(e=>{this._localStreams?this._localStreams.includes(e)||this._localStreams.push(e):this._localStreams=[e]}),t.apply(this,arguments)}}"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){this._localStreams||(this._localStreams=[]);let t=this._localStreams.indexOf(e);if(-1===t)return;this._localStreams.splice(t,1);let n=e.getTracks();this.getSenders().forEach(e=>{n.includes(e.track)&&this.removeTrack(e)})})}}function V(e){if("object"==typeof e&&e.RTCPeerConnection&&("getRemoteStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getRemoteStreams=function(){return this._remoteStreams?this._remoteStreams:[]}),!("onaddstream"in e.RTCPeerConnection.prototype))){Object.defineProperty(e.RTCPeerConnection.prototype,"onaddstream",{get(){return this._onaddstream},set(e){this._onaddstream&&(this.removeEventListener("addstream",this._onaddstream),this.removeEventListener("track",this._onaddstreampoly)),this.addEventListener("addstream",this._onaddstream=e),this.addEventListener("track",this._onaddstreampoly=e=>{e.streams.forEach(e=>{if(this._remoteStreams||(this._remoteStreams=[]),this._remoteStreams.includes(e))return;this._remoteStreams.push(e);let t=new Event("addstream");t.stream=e,this.dispatchEvent(t)})})}});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){let e=this;return this._onaddstreampoly||this.addEventListener("track",this._onaddstreampoly=function(t){t.streams.forEach(t=>{if(e._remoteStreams||(e._remoteStreams=[]),e._remoteStreams.indexOf(t)>=0)return;e._remoteStreams.push(t);let n=new Event("addstream");n.stream=t,e.dispatchEvent(n)})}),t.apply(e,arguments)}}}function G(e){if("object"!=typeof e||!e.RTCPeerConnection)return;let t=e.RTCPeerConnection.prototype,n=t.createOffer,r=t.createAnswer,i=t.setLocalDescription,s=t.setRemoteDescription,o=t.addIceCandidate;t.createOffer=function(e,t){let r=arguments.length>=2?arguments[2]:arguments[0],i=n.apply(this,[r]);return t?(i.then(e,t),Promise.resolve()):i},t.createAnswer=function(e,t){let n=arguments.length>=2?arguments[2]:arguments[0],i=r.apply(this,[n]);return t?(i.then(e,t),Promise.resolve()):i};let a=function(e,t,n){let r=i.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r};t.setLocalDescription=a,t.setRemoteDescription=a=function(e,t,n){let r=s.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r},t.addIceCandidate=function(e,t,n){let r=o.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r}}function J(e){let t=e&&e.navigator;if(t.mediaDevices&&t.mediaDevices.getUserMedia){let e=t.mediaDevices,n=e.getUserMedia.bind(e);t.mediaDevices.getUserMedia=e=>n(W(e))}!t.getUserMedia&&t.mediaDevices&&t.mediaDevices.getUserMedia&&(t.getUserMedia=(function(e,n,r){t.mediaDevices.getUserMedia(e).then(n,r)}).bind(t))}function W(e){return e&&void 0!==e.video?Object.assign({},e,{video:function e(t){return _(t)?Object.keys(t).reduce(function(n,r){let i=_(t[r]),s=i?e(t[r]):t[r],o=i&&!Object.keys(s).length;return void 0===s||o?n:Object.assign(n,{[r]:s})},{}):t}(e.video)}):e}function Y(e){if(!e.RTCPeerConnection)return;let t=e.RTCPeerConnection;e.RTCPeerConnection=function(e,n){if(e&&e.iceServers){let t=[];for(let n=0;n<e.iceServers.length;n++){let r=e.iceServers[n];void 0===r.urls&&r.url?(m("RTCIceServer.url","RTCIceServer.urls"),(r=JSON.parse(JSON.stringify(r))).urls=r.url,delete r.url,t.push(r)):t.push(e.iceServers[n])}e.iceServers=t}return new t(e,n)},e.RTCPeerConnection.prototype=t.prototype,"generateCertificate"in t&&Object.defineProperty(e.RTCPeerConnection,"generateCertificate",{get:()=>t.generateCertificate})}function H(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function K(e){let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(e){if(e){void 0!==e.offerToReceiveAudio&&(e.offerToReceiveAudio=!!e.offerToReceiveAudio);let t=this.getTransceivers().find(e=>"audio"===e.receiver.track.kind);!1===e.offerToReceiveAudio&&t?"sendrecv"===t.direction?t.setDirection?t.setDirection("sendonly"):t.direction="sendonly":"recvonly"===t.direction&&(t.setDirection?t.setDirection("inactive"):t.direction="inactive"):!0!==e.offerToReceiveAudio||t||this.addTransceiver("audio",{direction:"recvonly"}),void 0!==e.offerToReceiveVideo&&(e.offerToReceiveVideo=!!e.offerToReceiveVideo);let n=this.getTransceivers().find(e=>"video"===e.receiver.track.kind);!1===e.offerToReceiveVideo&&n?"sendrecv"===n.direction?n.setDirection?n.setDirection("sendonly"):n.direction="sendonly":"recvonly"===n.direction&&(n.setDirection?n.setDirection("inactive"):n.direction="inactive"):!0!==e.offerToReceiveVideo||n||this.addTransceiver("video",{direction:"recvonly"})}return t.apply(this,arguments)}}function X(e){"object"!=typeof e||e.AudioContext||(e.AudioContext=e.webkitAudioContext)}e(z,"shimLocalStreamsAPI",()=>$),e(z,"shimRemoteStreamsAPI",()=>V),e(z,"shimCallbacksAPI",()=>G),e(z,"shimGetUserMedia",()=>J),e(z,"shimConstraints",()=>W),e(z,"shimRTCIceServerUrls",()=>Y),e(z,"shimTrackEventTransceiver",()=>H),e(z,"shimCreateOfferLegacy",()=>K),e(z,"shimAudioContext",()=>X);var Q={};"use strict";e(Q,"shimRTCIceCandidate",()=>ee),e(Q,"shimRTCIceCandidateRelayProtocol",()=>et),e(Q,"shimMaxMessageSize",()=>en),e(Q,"shimSendThrowTypeError",()=>er),e(Q,"shimConnectionState",()=>ei),e(Q,"removeExtmapAllowMixed",()=>es),e(Q,"shimAddIceCandidateNullOrEmpty",()=>eo),e(Q,"shimParameterlessSetLocalDescription",()=>ea);var q={};"use strict";let Z={};function ee(e){if(!e.RTCIceCandidate||e.RTCIceCandidate&&"foundation"in e.RTCIceCandidate.prototype)return;let n=e.RTCIceCandidate;e.RTCIceCandidate=function(e){if("object"==typeof e&&e.candidate&&0===e.candidate.indexOf("a=")&&((e=JSON.parse(JSON.stringify(e))).candidate=e.candidate.substring(2)),e.candidate&&e.candidate.length){let r=new n(e),i=t(q).parseCandidate(e.candidate);for(let e in i)e in r||Object.defineProperty(r,e,{value:i[e]});return r.toJSON=function(){return{candidate:r.candidate,sdpMid:r.sdpMid,sdpMLineIndex:r.sdpMLineIndex,usernameFragment:r.usernameFragment}},r}return new n(e)},e.RTCIceCandidate.prototype=n.prototype,l(e,"icecandidate",t=>(t.candidate&&Object.defineProperty(t,"candidate",{value:new e.RTCIceCandidate(t.candidate),writable:"false"}),t))}function et(e){!e.RTCIceCandidate||e.RTCIceCandidate&&"relayProtocol"in e.RTCIceCandidate.prototype||l(e,"icecandidate",e=>{if(e.candidate){let n=t(q).parseCandidate(e.candidate.candidate);"relay"===n.type&&(e.candidate.relayProtocol=({0:"tls",1:"tcp",2:"udp"})[n.priority>>24])}return e})}function en(e,n){if(!e.RTCPeerConnection)return;"sctp"in e.RTCPeerConnection.prototype||Object.defineProperty(e.RTCPeerConnection.prototype,"sctp",{get(){return void 0===this._sctp?null:this._sctp}});let r=function(e){if(!e||!e.sdp)return!1;let n=t(q).splitSections(e.sdp);return n.shift(),n.some(e=>{let n=t(q).parseMLine(e);return n&&"application"===n.kind&&-1!==n.protocol.indexOf("SCTP")})},i=function(e){let t=e.sdp.match(/mozilla...THIS_IS_SDPARTA-(\d+)/);if(null===t||t.length<2)return -1;let n=parseInt(t[1],10);return n!=n?-1:n},s=function(e){let t=65536;return"firefox"===n.browser&&(t=n.version<57?-1===e?16384:0x7ffffff5:n.version<60?57===n.version?65535:65536:0x7ffffff5),t},o=function(e,r){let i=65536;"firefox"===n.browser&&57===n.version&&(i=65535);let s=t(q).matchPrefix(e.sdp,"a=max-message-size:");return s.length>0?i=parseInt(s[0].substring(19),10):"firefox"===n.browser&&-1!==r&&(i=0x7ffffff5),i},a=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){if(this._sctp=null,"chrome"===n.browser&&n.version>=76){let{sdpSemantics:e}=this.getConfiguration();"plan-b"===e&&Object.defineProperty(this,"sctp",{get(){return void 0===this._sctp?null:this._sctp},enumerable:!0,configurable:!0})}if(r(arguments[0])){let e,t=i(arguments[0]),n=s(t),r=o(arguments[0],t);e=0===n&&0===r?Number.POSITIVE_INFINITY:0===n||0===r?Math.max(n,r):Math.min(n,r);let a={};Object.defineProperty(a,"maxMessageSize",{get:()=>e}),this._sctp=a}return a.apply(this,arguments)}}function er(e){if(!(e.RTCPeerConnection&&"createDataChannel"in e.RTCPeerConnection.prototype))return;function t(e,t){let n=e.send;e.send=function(){let r=arguments[0],i=r.length||r.size||r.byteLength;if("open"===e.readyState&&t.sctp&&i>t.sctp.maxMessageSize)throw TypeError("Message too large (can send a maximum of "+t.sctp.maxMessageSize+" bytes)");return n.apply(e,arguments)}}let n=e.RTCPeerConnection.prototype.createDataChannel;e.RTCPeerConnection.prototype.createDataChannel=function(){let e=n.apply(this,arguments);return t(e,this),e},l(e,"datachannel",e=>(t(e.channel,e.target),e))}function ei(e){if(!e.RTCPeerConnection||"connectionState"in e.RTCPeerConnection.prototype)return;let t=e.RTCPeerConnection.prototype;Object.defineProperty(t,"connectionState",{get(){return({completed:"connected",checking:"connecting"})[this.iceConnectionState]||this.iceConnectionState},enumerable:!0,configurable:!0}),Object.defineProperty(t,"onconnectionstatechange",{get(){return this._onconnectionstatechange||null},set(e){this._onconnectionstatechange&&(this.removeEventListener("connectionstatechange",this._onconnectionstatechange),delete this._onconnectionstatechange),e&&this.addEventListener("connectionstatechange",this._onconnectionstatechange=e)},enumerable:!0,configurable:!0}),["setLocalDescription","setRemoteDescription"].forEach(e=>{let n=t[e];t[e]=function(){return this._connectionstatechangepoly||(this._connectionstatechangepoly=e=>{let t=e.target;if(t._lastConnectionState!==t.connectionState){t._lastConnectionState=t.connectionState;let n=new Event("connectionstatechange",e);t.dispatchEvent(n)}return e},this.addEventListener("iceconnectionstatechange",this._connectionstatechangepoly)),n.apply(this,arguments)}})}function es(e,t){if(!e.RTCPeerConnection||"chrome"===t.browser&&t.version>=71||"safari"===t.browser&&t.version>=605)return;let n=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(t){if(t&&t.sdp&&-1!==t.sdp.indexOf("\na=extmap-allow-mixed")){let n=t.sdp.split("\n").filter(e=>"a=extmap-allow-mixed"!==e.trim()).join("\n");e.RTCSessionDescription&&t instanceof e.RTCSessionDescription?arguments[0]=new e.RTCSessionDescription({type:t.type,sdp:n}):t.sdp=n}return n.apply(this,arguments)}}function eo(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.addIceCandidate;n&&0!==n.length&&(e.RTCPeerConnection.prototype.addIceCandidate=function(){return arguments[0]?("chrome"===t.browser&&t.version<78||"firefox"===t.browser&&t.version<68||"safari"===t.browser)&&arguments[0]&&""===arguments[0].candidate?Promise.resolve():n.apply(this,arguments):(arguments[1]&&arguments[1].apply(null),Promise.resolve())})}function ea(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.setLocalDescription;n&&0!==n.length&&(e.RTCPeerConnection.prototype.setLocalDescription=function(){let e=arguments[0]||{};if("object"!=typeof e||e.type&&e.sdp)return n.apply(this,arguments);if(!(e={type:e.type,sdp:e.sdp}).type)switch(this.signalingState){case"stable":case"have-local-offer":case"have-remote-pranswer":e.type="offer";break;default:e.type="answer"}return e.sdp||"offer"!==e.type&&"answer"!==e.type?n.apply(this,[e]):("offer"===e.type?this.createOffer:this.createAnswer).apply(this).then(e=>n.apply(this,[e]))})}"use strict";Z.generateIdentifier=function(){return Math.random().toString(36).substring(2,12)},Z.localCName=Z.generateIdentifier(),Z.splitLines=function(e){return e.trim().split("\n").map(e=>e.trim())},Z.splitSections=function(e){return e.split("\nm=").map((e,t)=>(t>0?"m="+e:e).trim()+"\r\n")},Z.getDescription=function(e){let t=Z.splitSections(e);return t&&t[0]},Z.getMediaSections=function(e){let t=Z.splitSections(e);return t.shift(),t},Z.matchPrefix=function(e,t){return Z.splitLines(e).filter(e=>0===e.indexOf(t))},Z.parseCandidate=function(e){let t,n={foundation:(t=0===e.indexOf("a=candidate:")?e.substring(12).split(" "):e.substring(10).split(" "))[0],component:{1:"rtp",2:"rtcp"}[t[1]]||t[1],protocol:t[2].toLowerCase(),priority:parseInt(t[3],10),ip:t[4],address:t[4],port:parseInt(t[5],10),type:t[7]};for(let e=8;e<t.length;e+=2)switch(t[e]){case"raddr":n.relatedAddress=t[e+1];break;case"rport":n.relatedPort=parseInt(t[e+1],10);break;case"tcptype":n.tcpType=t[e+1];break;case"ufrag":n.ufrag=t[e+1],n.usernameFragment=t[e+1];break;default:void 0===n[t[e]]&&(n[t[e]]=t[e+1])}return n},Z.writeCandidate=function(e){let t=[];t.push(e.foundation);let n=e.component;"rtp"===n?t.push(1):"rtcp"===n?t.push(2):t.push(n),t.push(e.protocol.toUpperCase()),t.push(e.priority),t.push(e.address||e.ip),t.push(e.port);let r=e.type;return t.push("typ"),t.push(r),"host"!==r&&e.relatedAddress&&e.relatedPort&&(t.push("raddr"),t.push(e.relatedAddress),t.push("rport"),t.push(e.relatedPort)),e.tcpType&&"tcp"===e.protocol.toLowerCase()&&(t.push("tcptype"),t.push(e.tcpType)),(e.usernameFragment||e.ufrag)&&(t.push("ufrag"),t.push(e.usernameFragment||e.ufrag)),"candidate:"+t.join(" ")},Z.parseIceOptions=function(e){return e.substring(14).split(" ")},Z.parseRtpMap=function(e){let t=e.substring(9).split(" "),n={payloadType:parseInt(t.shift(),10)};return n.name=(t=t[0].split("/"))[0],n.clockRate=parseInt(t[1],10),n.channels=3===t.length?parseInt(t[2],10):1,n.numChannels=n.channels,n},Z.writeRtpMap=function(e){let t=e.payloadType;void 0!==e.preferredPayloadType&&(t=e.preferredPayloadType);let n=e.channels||e.numChannels||1;return"a=rtpmap:"+t+" "+e.name+"/"+e.clockRate+(1!==n?"/"+n:"")+"\r\n"},Z.parseExtmap=function(e){let t=e.substring(9).split(" ");return{id:parseInt(t[0],10),direction:t[0].indexOf("/")>0?t[0].split("/")[1]:"sendrecv",uri:t[1],attributes:t.slice(2).join(" ")}},Z.writeExtmap=function(e){return"a=extmap:"+(e.id||e.preferredId)+(e.direction&&"sendrecv"!==e.direction?"/"+e.direction:"")+" "+e.uri+(e.attributes?" "+e.attributes:"")+"\r\n"},Z.parseFmtp=function(e){let t,n={},r=e.substring(e.indexOf(" ")+1).split(";");for(let e=0;e<r.length;e++)n[(t=r[e].trim().split("="))[0].trim()]=t[1];return n},Z.writeFmtp=function(e){let t="",n=e.payloadType;if(void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.parameters&&Object.keys(e.parameters).length){let r=[];Object.keys(e.parameters).forEach(t=>{void 0!==e.parameters[t]?r.push(t+"="+e.parameters[t]):r.push(t)}),t+="a=fmtp:"+n+" "+r.join(";")+"\r\n"}return t},Z.parseRtcpFb=function(e){let t=e.substring(e.indexOf(" ")+1).split(" ");return{type:t.shift(),parameter:t.join(" ")}},Z.writeRtcpFb=function(e){let t="",n=e.payloadType;return void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.rtcpFeedback&&e.rtcpFeedback.length&&e.rtcpFeedback.forEach(e=>{t+="a=rtcp-fb:"+n+" "+e.type+(e.parameter&&e.parameter.length?" "+e.parameter:"")+"\r\n"}),t},Z.parseSsrcMedia=function(e){let t=e.indexOf(" "),n={ssrc:parseInt(e.substring(7,t),10)},r=e.indexOf(":",t);return r>-1?(n.attribute=e.substring(t+1,r),n.value=e.substring(r+1)):n.attribute=e.substring(t+1),n},Z.parseSsrcGroup=function(e){let t=e.substring(13).split(" ");return{semantics:t.shift(),ssrcs:t.map(e=>parseInt(e,10))}},Z.getMid=function(e){let t=Z.matchPrefix(e,"a=mid:")[0];if(t)return t.substring(6)},Z.parseFingerprint=function(e){let t=e.substring(14).split(" ");return{algorithm:t[0].toLowerCase(),value:t[1].toUpperCase()}},Z.getDtlsParameters=function(e,t){return{role:"auto",fingerprints:Z.matchPrefix(e+t,"a=fingerprint:").map(Z.parseFingerprint)}},Z.writeDtlsParameters=function(e,t){let n="a=setup:"+t+"\r\n";return e.fingerprints.forEach(e=>{n+="a=fingerprint:"+e.algorithm+" "+e.value+"\r\n"}),n},Z.parseCryptoLine=function(e){let t=e.substring(9).split(" ");return{tag:parseInt(t[0],10),cryptoSuite:t[1],keyParams:t[2],sessionParams:t.slice(3)}},Z.writeCryptoLine=function(e){return"a=crypto:"+e.tag+" "+e.cryptoSuite+" "+("object"==typeof e.keyParams?Z.writeCryptoKeyParams(e.keyParams):e.keyParams)+(e.sessionParams?" "+e.sessionParams.join(" "):"")+"\r\n"},Z.parseCryptoKeyParams=function(e){if(0!==e.indexOf("inline:"))return null;let t=e.substring(7).split("|");return{keyMethod:"inline",keySalt:t[0],lifeTime:t[1],mkiValue:t[2]?t[2].split(":")[0]:void 0,mkiLength:t[2]?t[2].split(":")[1]:void 0}},Z.writeCryptoKeyParams=function(e){return e.keyMethod+":"+e.keySalt+(e.lifeTime?"|"+e.lifeTime:"")+(e.mkiValue&&e.mkiLength?"|"+e.mkiValue+":"+e.mkiLength:"")},Z.getCryptoParameters=function(e,t){return Z.matchPrefix(e+t,"a=crypto:").map(Z.parseCryptoLine)},Z.getIceParameters=function(e,t){let n=Z.matchPrefix(e+t,"a=ice-ufrag:")[0],r=Z.matchPrefix(e+t,"a=ice-pwd:")[0];return n&&r?{usernameFragment:n.substring(12),password:r.substring(10)}:null},Z.writeIceParameters=function(e){let t="a=ice-ufrag:"+e.usernameFragment+"\r\na=ice-pwd:"+e.password+"\r\n";return e.iceLite&&(t+="a=ice-lite\r\n"),t},Z.parseRtpParameters=function(e){let t={codecs:[],headerExtensions:[],fecMechanisms:[],rtcp:[]},n=Z.splitLines(e)[0].split(" ");t.profile=n[2];for(let r=3;r<n.length;r++){let i=n[r],s=Z.matchPrefix(e,"a=rtpmap:"+i+" ")[0];if(s){let n=Z.parseRtpMap(s),r=Z.matchPrefix(e,"a=fmtp:"+i+" ");switch(n.parameters=r.length?Z.parseFmtp(r[0]):{},n.rtcpFeedback=Z.matchPrefix(e,"a=rtcp-fb:"+i+" ").map(Z.parseRtcpFb),t.codecs.push(n),n.name.toUpperCase()){case"RED":case"ULPFEC":t.fecMechanisms.push(n.name.toUpperCase())}}}Z.matchPrefix(e,"a=extmap:").forEach(e=>{t.headerExtensions.push(Z.parseExtmap(e))});let r=Z.matchPrefix(e,"a=rtcp-fb:* ").map(Z.parseRtcpFb);return t.codecs.forEach(e=>{r.forEach(t=>{e.rtcpFeedback.find(e=>e.type===t.type&&e.parameter===t.parameter)||e.rtcpFeedback.push(t)})}),t},Z.writeRtpDescription=function(e,t){let n="";n+="m="+e+" ",n+=t.codecs.length>0?"9":"0",n+=" "+(t.profile||"UDP/TLS/RTP/SAVPF")+" ",n+=t.codecs.map(e=>void 0!==e.preferredPayloadType?e.preferredPayloadType:e.payloadType).join(" ")+"\r\n",n+="c=IN IP4 0.0.0.0\r\n",n+="a=rtcp:9 IN IP4 0.0.0.0\r\n",t.codecs.forEach(e=>{n+=Z.writeRtpMap(e),n+=Z.writeFmtp(e),n+=Z.writeRtcpFb(e)});let r=0;return t.codecs.forEach(e=>{e.maxptime>r&&(r=e.maxptime)}),r>0&&(n+="a=maxptime:"+r+"\r\n"),t.headerExtensions&&t.headerExtensions.forEach(e=>{n+=Z.writeExtmap(e)}),n},Z.parseRtpEncodingParameters=function(e){let t,n=[],r=Z.parseRtpParameters(e),i=-1!==r.fecMechanisms.indexOf("RED"),s=-1!==r.fecMechanisms.indexOf("ULPFEC"),o=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute),a=o.length>0&&o[0].ssrc,c=Z.matchPrefix(e,"a=ssrc-group:FID").map(e=>e.substring(17).split(" ").map(e=>parseInt(e,10)));c.length>0&&c[0].length>1&&c[0][0]===a&&(t=c[0][1]),r.codecs.forEach(e=>{if("RTX"===e.name.toUpperCase()&&e.parameters.apt){let r={ssrc:a,codecPayloadType:parseInt(e.parameters.apt,10)};a&&t&&(r.rtx={ssrc:t}),n.push(r),i&&((r=JSON.parse(JSON.stringify(r))).fec={ssrc:a,mechanism:s?"red+ulpfec":"red"},n.push(r))}}),0===n.length&&a&&n.push({ssrc:a});let p=Z.matchPrefix(e,"b=");return p.length&&(p=0===p[0].indexOf("b=TIAS:")?parseInt(p[0].substring(7),10):0===p[0].indexOf("b=AS:")?950*parseInt(p[0].substring(5),10)-16e3:void 0,n.forEach(e=>{e.maxBitrate=p})),n},Z.parseRtcpParameters=function(e){let t={},n=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute)[0];n&&(t.cname=n.value,t.ssrc=n.ssrc);let r=Z.matchPrefix(e,"a=rtcp-rsize");return t.reducedSize=r.length>0,t.compound=0===r.length,t.mux=Z.matchPrefix(e,"a=rtcp-mux").length>0,t},Z.writeRtcpParameters=function(e){let t="";return e.reducedSize&&(t+="a=rtcp-rsize\r\n"),e.mux&&(t+="a=rtcp-mux\r\n"),void 0!==e.ssrc&&e.cname&&(t+="a=ssrc:"+e.ssrc+" cname:"+e.cname+"\r\n"),t},Z.parseMsid=function(e){let t,n=Z.matchPrefix(e,"a=msid:");if(1===n.length)return{stream:(t=n[0].substring(7).split(" "))[0],track:t[1]};let r=Z.matchPrefix(e,"a=ssrc:").map(e=>Z.parseSsrcMedia(e)).filter(e=>"msid"===e.attribute);if(r.length>0)return{stream:(t=r[0].value.split(" "))[0],track:t[1]}},Z.parseSctpDescription=function(e){let t,n=Z.parseMLine(e),r=Z.matchPrefix(e,"a=max-message-size:");r.length>0&&(t=parseInt(r[0].substring(19),10)),isNaN(t)&&(t=65536);let i=Z.matchPrefix(e,"a=sctp-port:");if(i.length>0)return{port:parseInt(i[0].substring(12),10),protocol:n.fmt,maxMessageSize:t};let s=Z.matchPrefix(e,"a=sctpmap:");if(s.length>0){let e=s[0].substring(10).split(" ");return{port:parseInt(e[0],10),protocol:e[1],maxMessageSize:t}}},Z.writeSctpDescription=function(e,t){let n=[];return n="DTLS/SCTP"!==e.protocol?["m="+e.kind+" 9 "+e.protocol+" "+t.protocol+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctp-port:"+t.port+"\r\n"]:["m="+e.kind+" 9 "+e.protocol+" "+t.port+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctpmap:"+t.port+" "+t.protocol+" 65535\r\n"],void 0!==t.maxMessageSize&&n.push("a=max-message-size:"+t.maxMessageSize+"\r\n"),n.join("")},Z.generateSessionId=function(){return Math.random().toString().substr(2,22)},Z.writeSessionBoilerplate=function(e,t,n){return"v=0\r\no="+(n||"thisisadapterortc")+" "+(e||Z.generateSessionId())+" "+(void 0!==t?t:2)+" IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\n"},Z.getDirection=function(e,t){let n=Z.splitLines(e);for(let e=0;e<n.length;e++)switch(n[e]){case"a=sendrecv":case"a=sendonly":case"a=recvonly":case"a=inactive":return n[e].substring(2)}return t?Z.getDirection(t):"sendrecv"},Z.getKind=function(e){return Z.splitLines(e)[0].split(" ")[0].substring(2)},Z.isRejected=function(e){return"0"===e.split(" ",2)[1]},Z.parseMLine=function(e){let t=Z.splitLines(e)[0].substring(2).split(" ");return{kind:t[0],port:parseInt(t[1],10),protocol:t[2],fmt:t.slice(3).join(" ")}},Z.parseOLine=function(e){let t=Z.matchPrefix(e,"o=")[0].substring(2).split(" ");return{username:t[0],sessionId:t[1],sessionVersion:parseInt(t[2],10),netType:t[3],addressType:t[4],address:t[5]}},Z.isValidSDP=function(e){if("string"!=typeof e||0===e.length)return!1;let t=Z.splitLines(e);for(let e=0;e<t.length;e++)if(t[e].length<2||"="!==t[e].charAt(1))return!1;return!0},q=Z;let ec=function({window:e}={},t={shimChrome:!0,shimFirefox:!0,shimSafari:!0}){let n=function(e){let t={browser:null,version:null};if(void 0===e||!e.navigator||!e.navigator.userAgent)return t.browser="Not a browser.",t;let{navigator:n}=e;if(n.userAgentData&&n.userAgentData.brands){let e=n.userAgentData.brands.find(e=>"Chromium"===e.brand);if(e)return{browser:"chrome",version:parseInt(e.version,10)}}return n.mozGetUserMedia?(t.browser="firefox",t.version=d(n.userAgent,/Firefox\/(\d+)\./,1)):n.webkitGetUserMedia||!1===e.isSecureContext&&e.webkitRTCPeerConnection?(t.browser="chrome",t.version=d(n.userAgent,/Chrom(e|ium)\/(\d+)\./,2)):e.RTCPeerConnection&&n.userAgent.match(/AppleWebKit\/(\d+)\./)?(t.browser="safari",t.version=d(n.userAgent,/AppleWebKit\/(\d+)\./,1),t.supportsUnifiedPlan=e.RTCRtpTransceiver&&"currentDirection"in e.RTCRtpTransceiver.prototype):t.browser="Not a supported browser.",t}(e),r={browserDetails:n,commonShim:Q,extractVersion:d,disableLog:h,disableWarnings:u,sdp:q};switch(n.browser){case"chrome":if(!y||!y.shimPeerConnection||!t.shimChrome){f("Chrome shim is not included in this adapter release.");break}if(null===n.version){f("Chrome shim can not determine version, not shimming.");break}f("adapter.js shimming chrome."),r.browserShim=y,eo(e,n),ea(e,n),y.shimGetUserMedia(e,n),y.shimMediaStream(e,n),y.shimPeerConnection(e,n),y.shimOnTrack(e,n),y.shimAddTrackRemoveTrack(e,n),y.shimGetSendersWithDtmf(e,n),y.shimSenderReceiverGetStats(e,n),y.fixNegotiationNeeded(e,n),ee(e,n),et(e,n),ei(e,n),en(e,n),er(e,n),es(e,n);break;case"firefox":if(!E||!E.shimPeerConnection||!t.shimFirefox){f("Firefox shim is not included in this adapter release.");break}f("adapter.js shimming firefox."),r.browserShim=E,eo(e,n),ea(e,n),E.shimGetUserMedia(e,n),E.shimPeerConnection(e,n),E.shimOnTrack(e,n),E.shimRemoveStream(e,n),E.shimSenderGetStats(e,n),E.shimReceiverGetStats(e,n),E.shimRTCDataChannel(e,n),E.shimAddTransceiver(e,n),E.shimGetParameters(e,n),E.shimCreateOffer(e,n),E.shimCreateAnswer(e,n),ee(e,n),ei(e,n),en(e,n),er(e,n);break;case"safari":if(!z||!t.shimSafari){f("Safari shim is not included in this adapter release.");break}f("adapter.js shimming safari."),r.browserShim=z,eo(e,n),ea(e,n),z.shimRTCIceServerUrls(e,n),z.shimCreateOfferLegacy(e,n),z.shimCallbacksAPI(e,n),z.shimLocalStreamsAPI(e,n),z.shimRemoteStreamsAPI(e,n),z.shimTrackEventTransceiver(e,n),z.shimGetUserMedia(e,n),z.shimAudioContext(e,n),ee(e,n),et(e,n),en(e,n),er(e,n),es(e,n);break;default:f("Unsupported browser!")}return r}({window:"undefined"==typeof window?void 0:window}),ep=ec.default||ec,ed=new class{isWebRTCSupported(){return"undefined"!=typeof RTCPeerConnection}isBrowserSupported(){let e=this.getBrowser(),t=this.getVersion();return!!this.supportedBrowsers.includes(e)&&("chrome"===e?t>=this.minChromeVersion:"firefox"===e?t>=this.minFirefoxVersion:"safari"===e&&!this.isIOS&&t>=this.minSafariVersion)}getBrowser(){return ep.browserDetails.browser}getVersion(){return ep.browserDetails.version||0}isUnifiedPlanSupported(){let e,t=this.getBrowser(),n=ep.browserDetails.version||0;if("chrome"===t&&n<this.minChromeVersion)return!1;if("firefox"===t&&n>=this.minFirefoxVersion)return!0;if(!window.RTCRtpTransceiver||!("currentDirection"in RTCRtpTransceiver.prototype))return!1;let r=!1;try{(e=new RTCPeerConnection).addTransceiver("audio"),r=!0}catch(e){}finally{e&&e.close()}return r}toString(){return`Supports:
     browser:${this.getBrowser()}
@@ -3310,6 +3342,15 @@
     for (var i = 0; i < ms.length; i++) if (winnable(ms[i].board, mats, mask | (1 << ms[i].p), isLose, memo)) return (memo[k] = true);
     return (memo[k] = false);
   }
+  // Would placing piece `p` at (top, left) keep the stage winnable?
+  // 'illegal' (doesn't fit / already used) | 'wrong' | 'right'. Used by the
+  // puzzle duel's Points scoring, where a wrong move is refused and costs a point.
+  function judgeMove(g, mats, mask, p, top, left, isLose) {
+    if (!mats[p] || (mask & (1 << p))) return 'illegal';
+    var res = ENGINE.place(g, mats[p], top, left, 1);
+    if (!res) return 'illegal';
+    return winnable(res.board, mats, mask | (1 << p), isLose, {}) ? 'right' : 'wrong';
+  }
   // One move by the AI of the given strength. Returns { p, top, left, board } or null if nothing fits.
   function aiMove(g, mats, mask, isLose, tier, rng, memo) {
     rng = rng || Math.random; memo = memo || {};
@@ -3403,7 +3444,7 @@
 
   var api = { solutionKey: solutionKey, countSolutions: countSolutions, isJammed: isJammed, carelessRate: carelessRate, bandFor: bandFor, instantWinExists: instantWinExists,
     skillRating: skillRating, skillBand: skillBand, ladderRate: ladderRate, ladderRateLose: ladderRateLose,
-    AI_TIERS: AI_TIERS, AI_ORDER: AI_ORDER, aiMove: aiMove, aiSolveRate: aiSolveRate, levelRating: levelRating, fitRating: fitRating, ratingBand: ratingBand, RATING_BANDS: RATING_BANDS, winnable: winnable };
+    AI_TIERS: AI_TIERS, AI_ORDER: AI_ORDER, aiMove: aiMove, aiSolveRate: aiSolveRate, levelRating: levelRating, fitRating: fitRating, ratingBand: ratingBand, RATING_BANDS: RATING_BANDS, winnable: winnable, judgeMove: judgeMove };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ANALYSIS = api;
 })(typeof window !== 'undefined' ? window : this);
@@ -4595,6 +4636,8 @@
   var ratingValueEl = document.getElementById('ratingValue');
   var ratingDeltaEl = document.getElementById('ratingDelta');
   var onlineRecentEl = document.getElementById('onlineRecent');
+  var scoringSegEl = document.getElementById('scoringSeg'), levelbarEl = scoringSegEl.parentNode;
+  var randomBtn = document.getElementById('randomBtn');
   var resultCardEl = document.getElementById('resultCard');
   var mapBtn = document.getElementById('mapBtn');
   var mapModalEl = document.getElementById('mapModal');
@@ -4638,13 +4681,13 @@
       var v = board[r][c];
       el.className = 'cell';
       el.style.backgroundColor = '';
-      el.removeAttribute('data-ck'); el.removeAttribute('data-pm');
+      el.removeAttribute('data-ck'); el.removeAttribute('data-pm'); el.removeAttribute('data-sh'); el.style.removeProperty('--sh');
       if (v) {
         if (v.preset) el.classList.add('preset');
         else { el.classList.add('filled'); el.style.backgroundColor = v.color; el.setAttribute('data-ck', glyphFor(v.color)); }
       }
     }
-    if (currentMode === 'duel') { markLastMoves(); paintPremoves(); }
+    if (currentMode === 'duel') { markLastMoves(); paintPremoves(); paintShadows(); }
   }
 
   // Duel: outline each player's most recent move (only the cells that
@@ -4699,6 +4742,9 @@
           else cell.className = 'pcell off';
           wrap.appendChild(cell);
         }
+      // A piece you misplaced (Points scoring) wears its shadow's look until someone plays a right move.
+      var sd = currentMode === 'duel' && !p.used ? shadowDesign(shadowList(), idx) : null;
+      if (sd) { wrap.classList.add('shadowed'); wrap.style.setProperty('--sh', sd.color); wrap.setAttribute('data-sh', String(sd.n)); Array.prototype.forEach.call(wrap.querySelectorAll('.pcell.on'), function (pc) { pc.style.backgroundColor = hexAlpha(sd.color, 0.3); }); }
       if (queued[idx] && premoveList().length > 1) wrap.setAttribute('data-pm', String(premoveIndexOf(idx) + 1));
       if (!p.used) attachDrag(wrap, idx); // a queued piece drags again with its number (see beginPointer)
       if (rowEls) rowEls[trayEl._rows[0].indexOf(idx) !== -1 ? 0 : 1].appendChild(wrap); else trayEl.appendChild(wrap);
@@ -5021,16 +5067,49 @@
   }
   function renderRecent() {
     var list = recentOpponents();
+    if (scoringSegEl.parentNode === onlineRecentEl) levelbarEl.insertBefore(scoringSegEl, settingsBtn); // out of the row before it is rebuilt
     onlineRecentEl.innerHTML = '';
+    // Shown when Online is picked, nobody is connected yet and there is someone to play again: their codes on the left,
+    // the scoring switch in the room on the right.
     onlineRecentEl.hidden = !list.length || duel.opponent !== 'online' || isOnline();
-    if (onlineRecentEl.hidden) return;
-    var lbl = document.createElement('span'); lbl.textContent = 'Play again:'; onlineRecentEl.appendChild(lbl);
-    list.forEach(function (r) {
-      var b = document.createElement('button'); b.className = 'ctrl'; b.textContent = ONLINE.toNumberString(r.code); b.title = 'Join this code again';
-      b.addEventListener('click', function () { setCodeField(ONLINE.toNumberString(r.code), true, 'Their code'); startJoin(); });
-      onlineRecentEl.appendChild(b);
-    });
+    if (!onlineRecentEl.hidden) {
+      var lbl = document.createElement('span'); lbl.textContent = 'Play again:'; onlineRecentEl.appendChild(lbl);
+      list.forEach(function (r) {
+        var b = document.createElement('button'); b.className = 'ctrl'; b.textContent = ONLINE.toNumberString(r.code); b.title = 'Join this code again';
+        b.addEventListener('click', function () { setCodeField(ONLINE.toNumberString(r.code), true, 'Their code'); startJoin(); });
+        onlineRecentEl.appendChild(b);
+      });
+    }
+    renderScoringSeg();
   }
+  // The scoring switch (Points / Sudden death). One control: it sits in the top
+  // row beside the mode's name, except while the Online panel shows its "Play
+  // again" row — then it fills the empty end of that row. It only matters in
+  // the Survive and Stuck duels, and is dimmed in the other two.
+  function renderScoringSeg() {
+    var inDuel = appEl.classList.contains('duel');
+    if (!inDuel) { scoringSegEl.hidden = true; if (scoringSegEl.parentNode !== levelbarEl) levelbarEl.insertBefore(scoringSegEl, settingsBtn); return; }
+    scoringSegEl.hidden = false;
+    var v = duelScoring();
+    Array.prototype.forEach.call(scoringSegEl.querySelectorAll('[data-scoring]'), function (b) { var on = b.getAttribute('data-scoring') === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    scoringSegEl.classList.toggle('na', !duelIsPuzzle());
+    scoringSegEl.title = duelIsPuzzle() ? 'How this duel is scored' : 'Scoring applies to the Survive and Stuck duels';
+    var inRecent = duel.opponent === 'online' && !isOnline() && !onlineRecentEl.hidden && onlineRecentEl.firstChild;
+    if (!inRecent) { if (scoringSegEl.parentNode !== levelbarEl) levelbarEl.insertBefore(scoringSegEl, settingsBtn); return; }
+    if (scoringSegEl.parentNode !== onlineRecentEl || scoringSegEl !== onlineRecentEl.lastChild) onlineRecentEl.appendChild(scoringSegEl);
+  }
+  scoringSegEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-scoring]'); if (!b) return;
+    var v = b.getAttribute('data-scoring');
+    if (v === duelScoring()) return;
+    if (isOnline() && online.side === 'B') { guestSend({ t: 'scoring', v: v }); return; } // the host decides; it answers with a new game
+    setPref('bb_duel_scoring', v); logEvent('duel_scoring', { v: v });
+    renderScoringSeg();
+    if (!duelIsPuzzle()) { broadcast(); return; } // nothing to restart: it takes effect in the next Survive / Stuck duel
+    resetDuelScore();
+    if (duel.opponent === 'online' && !isOnline()) return;
+    restartDuel('A');
+  });
   // ---------- Replay ----------
   // Every board of the last game, in order; after the result you can watch
   // it back. The guest records the same from the host's snapshots.
@@ -5104,7 +5183,7 @@
     logEvent('duel_start', { opp: duel.opponent, starter: g.starter, passed: g.starter !== g.drawn });
     // The bar already says whose move it is; only say something extra when it helps.
     var short = duel.variant === 'b' && g.presetCount !== undefined && g.presetCount < duelBPresets() ? 'Filled with ' + g.presetCount + ' grey cells (no room for more). ' : '';
-    setStatus(short + (duelIsPuzzle() ? duel.puzzleTail + ' — keep it solvable.' : (isMe(g.turn) && duelVsComputer() ? 'You start — place any piece.' : '')), false);
+    setStatus(short + (duelIsPuzzle() ? duel.puzzleTail + (pointsMatch(g) ? ' — a right move is +2, a wrong one \u22121.' : ' — keep it solvable.') : (isMe(g.turn) && duelVsComputer() ? 'You start — place any piece.' : '')), false);
     maybeStartDuelTutorial();
     startDuelTimer();
     if (duelIsComputer(g.turn)) scheduleComputerMove();
@@ -5201,6 +5280,25 @@
     clockSelectEl.value = String(clockSeconds());
     if (typeof renderClockBtn === 'function' && !clockBtn.hidden) renderClockBtn();
   }
+  // ---------- Puzzle duels: two ways to score ----------
+  // (The switch beside the mode's name; pref bb_duel_scoring.)
+  //   points (default)  A move that keeps the puzzle solvable is +2. A move
+  //                     that would break it is refused: -1, the turn passes,
+  //                     and the mover — only the mover — sees a "shadow" of
+  //                     it on the board, and that piece in the pool wears
+  //                     the same look, until anyone plays a right move. The
+  //                     match runs until a clock is empty (-3 for whoever
+  //                     ran out) or every puzzle is solved; most points
+  //                     wins, a tie goes to the player with time left.
+  //   sudden            The first move that breaks the puzzle loses the
+  //                     match, as does an empty clock.
+  var POINTS_RIGHT = 2, POINTS_WRONG = -1, POINTS_TIMEOUT = -3;
+  var SHADOW_COLORS = ['#ffb703', '#c77dff', '#80ed99', '#ff9f6b']; // one look per missed piece
+  function duelScoringPref() { return getPref('bb_duel_scoring') === 'sudden' ? 'sudden' : 'points'; }
+  // What applies right now: the host's choice when we are the guest, else our own.
+  function duelScoring() { var g = duel.game; return isOnline() && online.side === 'B' && g && g.scoring ? g.scoring : duelScoringPref(); }
+  function pointsMatch(g) { g = g || duel.game; return !!(g && g.scoring === 'points' && g.points && duelIsPuzzle()); }
+  function signed(n) { return (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n); }
   var PUZZLE_AI_THINK_MS = { easy: 4000, medium: 3000, medhard: 2500, hard: 2000 };
   // Bonus time when a puzzle is solved, by its difficulty: Easy gives both
   // players 5 s; Medium/Hard give the player who starts the NEXT puzzle
@@ -5234,7 +5332,8 @@
     var m = {
       mode: mode, levels: levels, levelIdx: 0, solved: 0, moves: 0,
       clocks: clocks.clocks, phase: 'draw', drawn: null, starter: null, turn: null,
-      puzzleStarter: null, winner: null, loser: null, reason: null, pool: []
+      puzzleStarter: null, winner: null, loser: null, reason: null, pool: [],
+      scoring: duelScoringPref(), points: { A: 0, B: 0 }, shadows: { A: [], B: [] }, misses: 0, timedOut: null
     };
     m.other = function (p) { return p === 'A' ? 'B' : 'A'; };
     m.draw = function (forced) { m.drawn = forced || (Math.random() < 0.5 ? 'A' : 'B'); m.starter = m.drawn; m.phase = 'ready'; return m.drawn; };
@@ -5248,23 +5347,43 @@
     };
     m.tick = function (now) {
       if (m.phase !== 'play') return false;
-      if (clocks.tick(now)) { end(m.other(clocks.timedOut), clocks.timedOut, 'time'); return true; }
+      if (clocks.tick(now)) { timeUp(); return true; }
       return false;
     };
     function end(winner, loser, reason) { clocks.stop(Date.now()); m.phase = 'over'; m.winner = winner; m.loser = loser; m.reason = reason; m.turn = null; }
     m.end = end;
+    // Points scoring: the match is decided on points. Running out of time costs
+    // POINTS_TIMEOUT (so sitting on a lead isn't free); a tie goes to whoever has time left.
+    function endByPoints(timedOut) {
+      m.timedOut = timedOut || null;
+      if (timedOut) m.points[timedOut] += POINTS_TIMEOUT;
+      var w = m.points.A !== m.points.B ? (m.points.A > m.points.B ? 'A' : 'B') : timedOut ? m.other(timedOut) : (m.clocks.A >= m.clocks.B ? 'A' : 'B');
+      end(w, m.other(w), 'points');
+    }
+    function timeUp() { if (m.scoring === 'points') endByPoints(clocks.timedOut); else end(m.other(clocks.timedOut), clocks.timedOut, 'time'); }
+    // Points scoring: m.turn tried a move that would break the puzzle. Nothing
+    // lands on the board; it costs a point and the turn. Returns 'miss' or 'time'.
+    m.miss = function (now) {
+      m.misses++;
+      m.points[m.turn] += POINTS_WRONG;
+      if (!clocks.switchTurn(now)) { timeUp(); return 'time'; }
+      m.turn = clocks.turn;
+      return 'miss';
+    };
     // After a legal placement by m.turn. `solved`: the level's win reached.
     // `completable`: the solver still finds a way. Returns what happened.
     var incMs = duelIncMs();
     m.afterMove = function (solved, completable, now) {
       m.moves++;
       if (incMs > 0) m.clocks[m.turn] += incMs; // the mover's increment, on top of any solve bonus
+      if (m.scoring === 'points') { m.points[m.turn] += POINTS_RIGHT; m.shadows = { A: [], B: [] }; } // a right move: +2, and every shadow goes
       if (solved) {
         m.solved++;
-        if (!clocks.switchTurn(now)) { end(m.other(clocks.timedOut), clocks.timedOut, 'time'); return 'time'; }
+        if (!clocks.switchTurn(now)) { timeUp(); return 'time'; }
         // Last puzzle: decided on the clocks as they stand — no bonus for a
         // next puzzle nobody will start (it used to swing the result).
         if (m.levelIdx + 1 >= m.levels.length) {
+          if (m.scoring === 'points') { endByPoints(null); return 'done'; }
           var w = m.clocks.A === m.clocks.B ? m.turn : (m.clocks.A > m.clocks.B ? 'A' : 'B');
           end(w, m.other(w), 'done');
           return 'done';
@@ -5281,8 +5400,8 @@
         if (clocks.turn !== m.turn) clocks.turn = m.turn;
         return 'next';
       }
-      if (!completable) { end(m.other(m.turn), m.turn, 'broke'); return 'broke'; }
-      if (!clocks.switchTurn(now)) { end(m.other(clocks.timedOut), clocks.timedOut, 'time'); return 'time'; }
+      if (!completable && m.scoring !== 'points') { end(m.other(m.turn), m.turn, 'broke'); return 'broke'; }
+      if (!clocks.switchTurn(now)) { timeUp(); return 'time'; }
       m.turn = clocks.turn;
       return 'turn';
     };
@@ -5321,12 +5440,82 @@
     return remainingUnplaceable();
   }
 
+  // Points scoring: is this placement one that keeps the puzzle solvable?
+  function puzzleVerdict(idx, top, left) {
+    var grid = board.map(function (row) { return row.map(function (c) { return c ? 1 : 0; }); });
+    var mats = pieces.map(function (p) { return p.matrix; }), mask = 0;
+    pieces.forEach(function (p, i) { if (p.used) mask |= 1 << i; });
+    return ANALYSIS.judgeMove(grid, mats, mask, idx, top, left, puzzleMode() === 'lose');
+  }
+  function playMissSound() { if (!soundEnabled) return; playTone(196, 0.14, 'triangle', 0, 0.12); playTone(147, 0.2, 'triangle', 0.07, 0.1); }
+  // A small "+2" / "−1" that rises from a player's score.
+  function pointsDelta(side, n) {
+    if (!n) return;
+    var host = side === 'A' ? duelSideAEl : duelSideBEl, el = document.createElement('span');
+    el.className = 'pt-delta ' + (n > 0 ? 'up' : 'down'); el.textContent = signed(n);
+    host.appendChild(el); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1100);
+  }
+  // Whose shadows this screen shows: your own online or against the AI; in
+  // pass & play, those of whoever is on move (they hold the phone).
+  function shadowSide() {
+    var g = duel.game;
+    if (currentMode !== 'duel' || !g || !g.shadows || g.phase !== 'play') return null;
+    if (isOnline()) return online.side;
+    if (duelVsComputer()) return 'A';
+    return g.turn;
+  }
+  function shadowList() { var sd = shadowSide(); return sd ? (duel.game.shadows[sd] || []) : []; }
+  // The look of a missed piece: the 1st piece missed is amber, the 2nd violet… — the same on the board and in the pool.
+  function shadowDesign(list, idx) {
+    var seen = [];
+    list.forEach(function (sh) { if (seen.indexOf(sh.idx) === -1) seen.push(sh.idx); });
+    var k = seen.indexOf(idx);
+    return k === -1 ? null : { n: k + 1, color: SHADOW_COLORS[k % SHADOW_COLORS.length] };
+  }
+  function hexAlpha(hex, a) { var v = parseInt(hex.slice(1), 16); return 'rgba(' + (v >> 16) + ',' + ((v >> 8) & 255) + ',' + (v & 255) + ',' + a + ')'; }
+  function paintShadows() {
+    var list = shadowList();
+    list.forEach(function (sh) {
+      var d = shadowDesign(list, sh.idx);
+      sh.cells.forEach(function (i) {
+        var el = cellEls[i];
+        if (!el || board[Math.floor(i / N)][i % N]) return;
+        el.classList.add('shadow'); el.style.backgroundColor = hexAlpha(d.color, 0.3); el.style.setProperty('--sh', d.color); el.setAttribute('data-sh', String(d.n));
+      });
+    });
+  }
+  // A wrong move under Points scoring: refused, remembered as the mover's shadow, -1, turn passes.
+  function puzzleDuelMiss(m, side, idx, top, left) {
+    var mat = pieces[idx].matrix, cells = [];
+    for (var r = 0; r < mat.length; r++) for (var c = 0; c < mat[r].length; c++) if (mat[r][c]) cells.push((top + r) * N + left + c);
+    var list = m.shadows[side];
+    if (!list.some(function (sh) { return sh.idx === idx && sh.top === top && sh.left === left; })) list.push({ idx: idx, top: top, left: left, cells: cells });
+    var outcome = m.miss(Date.now());
+    m.rebase(Date.now());
+    playMissSound();
+    if (JUICE.haptic) JUICE.haptic('place');
+    pointsDelta(side, POINTS_WRONG);
+    logEvent('duel_miss', { side: side });
+    if (outcome === 'time') { duelEnd(); return true; }
+    syncPuzzleDuel(); renderBoard(); renderTray(); rehold();
+    setStatus(duelPlayerName(side) + ' missed \u2014 ' + signed(POINTS_WRONG) + '. ' + (isMe(m.turn) ? 'Your move.' : duelPlayerName(m.turn) + ' to move.'), false);
+    updateDuelBar();
+    if (duelIsComputer(m.turn)) scheduleComputerMove(); else if (isMyTurnNow()) schedulePremove();
+    broadcast();
+    return true;
+  }
+
   function puzzleDuelPlace(idx, top, left) {
     var m = duel.game;
     if (!m || m.phase !== 'play' || locked) return false;
     if (!placementAllowedNow(m)) return false;
     if (m.tick(Date.now())) { duelEnd(); return false; }
     var side = m.turn;
+    if (m.scoring === 'points') {
+      var verdict = puzzleVerdict(idx, top, left);
+      if (verdict === 'illegal') return false;
+      if (verdict === 'wrong') return puzzleDuelMiss(m, side, idx, top, left);
+    }
     var res = commitPlacement(idx, top, left);
     if (!res) return false;
     res.placed.forEach(function (i) { var cell = board[Math.floor(i / N)][i % N]; if (cell) cell.duel = true; });
@@ -5339,6 +5528,7 @@
     var now = Date.now();
     var completable = solved || puzzleCompletable(); // a real search — its time must not land on anyone's clock
     var outcome = m.afterMove(solved, completable, now);
+    if (m.scoring === 'points') { pointsDelta(side, POINTS_RIGHT); renderBoard(); } // the shadows went with this move: repaint without them
     m.rebase(Date.now());
     if (outcome === 'next') {
       duel.lastMove = { A: [], B: [] }; // fresh puzzle, nothing to point at
@@ -5384,8 +5574,11 @@
     var g = duel.game; if (!g) return;
     duelNameAEl.textContent = duelPlayerName('A');
     duelNameBEl.textContent = duelPlayerName('B');
-    scoreAEl.textContent = String(duel.score.A);
-    scoreBEl.textContent = String(duel.score.B);
+    // Points scoring: the two numbers are this match's points; otherwise games won this session.
+    var pm = pointsMatch(g);
+    scoreAEl.textContent = pm ? signed(g.points.A).replace('+', '') : String(duel.score.A);
+    scoreBEl.textContent = pm ? signed(g.points.B).replace('+', '') : String(duel.score.B);
+    duelBarEl.classList.toggle('pts', pm);
     if (isOnline()) { (online.side === 'A' ? duelNameAEl : duelNameBEl).textContent = 'You'; } // short: the middle text needs the room
     var cA = displayClock('A'), cB = displayClock('B');
     clockAEl.textContent = formatClock(cA);
@@ -5509,14 +5702,7 @@
     duel.lastRatingDelta = rDelta;
     if (rDelta !== null) updateDuelBar(); // the bar's third line carries the rating change
     logEvent('duel_end', { opp: duel.opponent, variant: duel.variant, winner: g.winner, reason: g.reason, moves: g.moves, solved: g.solved });
-    var loserIsYou = g.loser === 'A' && duelVsComputer();
-    var why;
-    if (g.reason === 'time') why = duelPlayerName(g.loser) + ' ran out of time.';
-    else if (g.reason === 'broke') why = duelPlayerName(g.loser) + ' lost: ' + (puzzleMode() === 'lose'
-      ? 'after that move the board can\'t be jammed anymore — there\'s always room for a piece.'
-      : 'after that move the remaining pieces can\'t all be placed.');
-    else if (g.reason === 'done') why = 'All ' + g.levels.length + ' puzzles solved — ' + (g.clocks.A === g.clocks.B ? 'nobody broke one, so it goes to whoever was on move.' : duelPlayerName(g.winner) + (g.winner === 'A' && duelVsComputer() ? ' have' : ' has') + ' more time left.');
-    else why = duelPlayerName(g.loser) + (loserIsYou ? ' have' : ' has') + ' no piece that fits.';
+    var why = duelWhy(g);
     // Same feedback as a Survive / Lose result: a win flashes the board and
     // chimes, a loss plays the fail sound and turns the status red. In
     // pass-and-play whoever won is at the phone, so it's always a win.
@@ -5709,6 +5895,12 @@
   // Why the loser lost, in words, from any game object (host's or the guest's mirror).
   function duelWhy(g) {
     var loserIsYou = g.loser === 'A' && duelVsComputer();
+    if (g.reason === 'points' && g.points) {
+      var pw = g.points[g.winner], pl = g.points[g.loser], youWin = g.winner === 'A' && duelVsComputer();
+      var head = pw === pl ? 'Level on points, ' + signed(pw).replace('+', '') + '\u2013' + signed(pl).replace('+', '') + ' \u2014 ' + duelPlayerName(g.winner) + ' still had time.'
+        : duelPlayerName(g.winner) + (youWin ? ' win ' : ' wins ') + 'on points, ' + signed(pw).replace('+', '') + ' to ' + signed(pl).replace('+', '') + '.';
+      return head + (g.timedOut ? ' ' + duelPlayerName(g.timedOut) + ' ran out of time (' + signed(POINTS_TIMEOUT) + ').' : ' Every puzzle was solved.');
+    }
     if (g.reason === 'time') return duelPlayerName(g.loser) + ' ran out of time.';
     if (g.reason === 'broke') return duelPlayerName(g.loser) + ' lost: ' + (puzzleMode() === 'lose' ? 'after that move the board can\'t be jammed anymore — there\'s always room for a piece.' : 'after that move the remaining pieces can\'t all be placed.');
     if (g.reason === 'done') return 'All ' + (g.levels ? g.levels.length : '') + ' puzzles solved — ' + duelPlayerName(g.winner) + (g.winner === 'A' && duelVsComputer() ? ' have' : ' has') + ' more time left.';
@@ -5721,7 +5913,7 @@
     jumpLabelEl.textContent = 'Opponent';
     diffTag.hidden = true;
     duelBarEl.classList.add('show');
-    undoBtn.hidden = true; nextBtn.hidden = true; hintBtn.hidden = true; solveBtn.hidden = true;
+    undoBtn.hidden = true; nextBtn.hidden = true; hintBtn.hidden = true; solveBtn.hidden = true; randomBtn.hidden = true; closeDiffMenu();
     resetBtn.textContent = 'New';
     resetBtn.classList.add('compact');
     appEl.classList.add('duel'); modeBtn.hidden = false; clockBtn.hidden = false;
@@ -5749,7 +5941,8 @@
     VARIANTS.forEach(function (v) {
       var b = document.createElement('button');
       b.className = 'vtab' + (v.id === duel.variant ? ' active' : '');
-      if (v.id === 'b' && duel.variant === 'b') { b.textContent = 'Filled '; var vc = document.createElement('span'); vc.className = 'vcount'; vc.textContent = String(duelBPresets()); b.appendChild(vc); } else b.textContent = v.label; b.title = v.title; b.setAttribute('data-variant', v.id);
+      // the grey-cell count always shows on Filled, so the tabs never change width
+      if (v.id === 'b') { b.textContent = 'Filled '; var vc = document.createElement('span'); vc.className = 'vcount'; vc.textContent = '(' + duelBPresets() + ')'; b.appendChild(vc); } else b.textContent = v.label; b.title = v.title; b.setAttribute('data-variant', v.id);
       b.addEventListener('click', function () {
         if (duel.variant === v.id) { if (v.id === 'b') openPresetPicker(); return; }
         if (isOnline() && online.side === 'B') { guestSend({ t: 'variant', v: v.id }); return; }
@@ -5760,6 +5953,7 @@
       });
       duelVariantsEl.appendChild(b);
     });
+    renderScoringSeg();
     presetSelectEl.hidden = true; // the count is picked from the Filled tab's popup
     presetSelectEl.value = String(duelBPresets());
     if (clockSelectEl.options.length) clockSelectEl.value = String(clockSeconds());
@@ -5779,6 +5973,7 @@
     onlineIdleEl.hidden = which !== 'idle';
     onlineWaitEl.hidden = which !== 'wait';
     onlineLiveEl.hidden = which !== 'live';
+    renderScoringSeg();
   }
   // Entering "Online" as the opponent: show the panel, clear the table.
   function onlineSetup() {
@@ -5979,6 +6174,8 @@
       winner: g ? g.winner : null, loser: g ? g.loser : null, reason: g ? g.reason : null, moves: g ? g.moves : 0, solved: g ? g.solved : 0,
       poolLeft: g && g.pool ? g.pool.filter(function (p) { return !p.used; }).length : 0, batchStart: g && g.batchStart ? g.batchStart : 0, ack: online.lastAck,
       levelIdx: g ? g.levelIdx : 0, levelsTotal: g && g.levels ? g.levels.length : 0, levelName: g && g.level ? g.level().name : '',
+      scoring: g && g.scoring ? g.scoring : duelScoringPref(), points: g && g.points ? g.points : null, misses: g && g.misses ? g.misses : 0, timedOut: g && g.timedOut ? g.timedOut : null,
+      shadows: g && g.shadows ? g.shadows.B : [], // the guest's own; the host's never leave this phone
       board: board, pieces: pieces.map(function (p) { return { key: p.key, color: p.color, used: p.used }; }), lastMove: duel.lastMove,
       status: statusEl.textContent, stuck: statusEl.classList.contains('stuck'),
       solvedFlash: boardEl.classList.contains('solved')
@@ -6018,9 +6215,12 @@
     if (msg.clocks) msg.clocks = { A: clockFromWire(msg.clocks.A), B: clockFromWire(msg.clocks.B) };
     if (msg.inc !== undefined && String(duelIncMs() / 1000) !== String(msg.inc)) { mirrorHostClock(msg.clock, msg.inc); incSelectEl.value = String(msg.inc); }
     duel.score = msg.score; duel.lastStarter = msg.lastStarter;
+    var prevPts = duel.game && duel.game.points && msg.moves !== 0 ? duel.game.points : null;
     duel.game = {
       remote: true, phase: msg.phase, turn: msg.turn, starter: msg.starter, drawn: msg.drawn, clocks: msg.clocks,
       winner: msg.winner, loser: msg.loser, reason: msg.reason, moves: msg.moves, solved: msg.solved,
+      scoring: msg.scoring === 'sudden' ? 'sudden' : 'points', points: msg.points && typeof msg.points.A === 'number' && typeof msg.points.B === 'number' ? { A: msg.points.A, B: msg.points.B } : null,
+      misses: msg.misses || 0, timedOut: msg.timedOut === 'A' || msg.timedOut === 'B' ? msg.timedOut : null, shadows: { A: [], B: cleanShadows(msg.shadows) },
       pool: new Array(msg.poolLeft).fill({ used: false }), batchStart: msg.batchStart || 0, levelIdx: msg.levelIdx, levels: { length: msg.levelsTotal },
       level: function () { return { name: msg.levelName }; }, other: function (p) { return p === 'A' ? 'B' : 'A'; }
     };
@@ -6035,6 +6235,8 @@
     boardEl.classList.toggle('solved', !!msg.solvedFlash);
     setStatus(msg.status, msg.stuck);
     updateDuelBar();
+    renderScoringSeg();
+    if (prevPts && duel.game.points && msg.phase === 'play') { pointsDelta('A', duel.game.points.A - prevPts.A); pointsDelta('B', duel.game.points.B - prevPts.B); }
     if (msg.phase === 'play' && !duel.timer) startDuelTimer();
     if (online.justEnded) { online.justEnded = false; var gg = duel.game, mine = gg.winner === online.side; showDuelResultCard(gg, mine ? 'You win!' : duelPlayerName(gg.winner) + ' wins!', duelWhy(gg), mine, duel.lastRatingDelta); }
     if (msg.moves === 0 || msg.phase !== 'play') clearPremoves();
@@ -6045,13 +6247,20 @@
   // The guest only mirrors the host's screen, so its sounds come from what
   // changed between two snapshots: a move, a line clear, a solved stage,
   // and the result — the same cues the host (and Survive / Lose) play.
+  // Shadows from the host are data from the network: keep only well-formed ones.
+  function cleanShadows(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (sh) { return sh && Number.isInteger(sh.idx) && sh.idx >= 0 && sh.idx < 16 && Array.isArray(sh.cells) && sh.cells.length <= 25 && sh.cells.every(function (i) { return Number.isInteger(i) && i >= 0 && i < N * N; }); })
+      .slice(0, 40).map(function (sh) { return { idx: sh.idx, top: sh.top | 0, left: sh.left | 0, cells: sh.cells.slice() }; });
+  }
   function guestSounds(msg) {
     var prev = online.prevSnap;
     var filled = 0; msg.board.forEach(function (row) { row.forEach(function (c) { if (c) filled++; }); });
-    var cur = { moves: msg.moves, phase: msg.phase, solved: msg.solved || 0, filled: filled };
+    var cur = { moves: msg.moves, phase: msg.phase, solved: msg.solved || 0, filled: filled, misses: msg.misses || 0 };
     online.prevSnap = cur;
     if (!prev || msg.moves === 0 && prev.moves !== 0) return; // first frame / new game: nothing to react to
     if (cur.phase === 'over' && prev.phase !== 'over') { if (msg.winner === online.side) playWinSound(); else playFailSound(); duel.lastRatingDelta = applyRating(msg.winner === online.side); online.justEnded = true; return; }
+    if (cur.misses > (prev.misses || 0) && cur.phase === 'play') { playMissSound(); return; }
     if (cur.solved > prev.solved) { playWinSound(); return; }
     if (cur.moves > prev.moves) { if (cur.filled < prev.filled + 1) playClearSound(1); else playPlaceSound(); }
   }
@@ -6072,6 +6281,7 @@
     if (msg.t === 'rating') { if (typeof msg.r === 'number' && msg.r > 0 && msg.r < 5000) online.peerRating = Math.round(msg.r); return; }
     if (msg.t === 'replay') { if (duel.lastLevelId && duelIsPuzzle()) { duel.replayLevelId = duel.lastLevelId; newDuel(); } return; }
     if (msg.t === 'newgame') { if (duel.countdownTimer) return; if (g && g.phase === 'play') restartDuel('B'); else if (!g || g.phase === 'over') newDuel(); return; }
+    if (msg.t === 'scoring') { if (msg.v === 'points' || msg.v === 'sudden') { setPref('bb_duel_scoring', msg.v); resetDuelScore(); renderScoringSeg(); if (duelIsPuzzle()) restartDuel('B'); else broadcast(); } return; }
     if (msg.t === 'variant') { if (VARIANTS.some(function (v) { return v.id === msg.v; })) { duel.variant = msg.v; setPref('bb_duel_variant', msg.v); resetDuelScore(); renderVariantTabs(); restartDuel('B'); } return; }
     if (msg.t === 'inc') { if (INC_OPTIONS.indexOf(parseInt(msg.s, 10)) !== -1) { setClockEntry(null, null, undefined, parseInt(msg.s, 10)); setPref('bb_duel_inc', String(parseInt(msg.s, 10))); incSelectEl.value = String(parseInt(msg.s, 10)); restartDuel('B'); } return; }
     if (msg.t === 'clock') { if (CLOCK_OPTIONS.indexOf(parseInt(msg.s, 10)) !== -1) { setClockEntry(null, null, parseInt(msg.s, 10), undefined); setPref('bb_duel_clock', String(parseInt(msg.s, 10))); clockSelectEl.value = String(parseInt(msg.s, 10)); restartDuel('B'); } return; }
@@ -6100,10 +6310,10 @@
     duelBarEl.classList.remove('show');
     duelVariantsEl.classList.remove('show');
     presetSelectEl.hidden = true;
-    undoBtn.hidden = false; nextBtn.hidden = false; hintBtn.hidden = false; solveBtn.hidden = false;
+    undoBtn.hidden = false; nextBtn.hidden = false; hintBtn.hidden = false; solveBtn.hidden = false; randomBtn.hidden = false;
     resetBtn.textContent = '⟲ Reset';
     resetBtn.classList.remove('compact');
-    appEl.classList.remove('duel'); modeBtn.hidden = true; clockBtn.hidden = true;
+    appEl.classList.remove('duel'); modeBtn.hidden = true; clockBtn.hidden = true; renderScoringSeg();
     settingsBarEl.hidden = !scoreEnabled;
     scoreDisplayEl.classList.toggle('show', scoreEnabled);
   }
@@ -8535,7 +8745,7 @@
     if (id === 'online') { onlineSetup(); return; }
     newDuel();
   }
-  function renderModeBtn() { var o = opponentInfo(duel.opponent); var narrow = window.innerWidth <= 370 && /^AI /.test(o.label); modeBtn.textContent = (narrow ? o.label.slice(3) : (o.short || o.label)) + ' ▾'; } // 360 px: 'Medium ▾' leaves the variant tabs their room
+  function renderModeBtn() { renderScoringSeg(); var o = opponentInfo(duel.opponent); var narrow = window.innerWidth <= 370 && /^AI /.test(o.label); modeBtn.textContent = (narrow ? o.label.slice(3) : (o.short || o.label)) + ' ▾'; } // 360 px: 'Medium ▾' leaves the variant tabs their room
   function renderClockBtn() { var inc = duelIncMs() / 1000; clockBtn.textContent = '⏱ ' + clockLabel(clockSeconds()) + (inc ? ' +' + inc + 's' : ''); }
   function openModePicker() {
     var list = document.getElementById('modeList'); list.innerHTML = '';
@@ -8606,6 +8816,63 @@
   leaveBtn.addEventListener('click', function () { leaveOnline(); onlineSetup(); });
   window.addEventListener('beforeunload', function () { if (online.active) leaveOnline(); });
   nextBtn.addEventListener('click', goNext);
+
+  // ---------- Random level, and which difficulties it draws from ----------
+  // Random jumps to a random OPEN level of the current mode whose tag is
+  // ticked in the difficulty chip's menu (the chip left of the gear). The
+  // list, the banks and the locks are untouched: it is only a way to jump.
+  var RANDOM_TAGS = ['Easy', 'Medium', 'Medium-Hard', 'Hard', 'Expert'];
+  function randomTags() {
+    var v = readJSON('bb_random_tags', null);
+    if (!Array.isArray(v)) return RANDOM_TAGS.slice();
+    v = RANDOM_TAGS.filter(function (t) { return v.indexOf(t) !== -1; });
+    return v.length ? v : RANDOM_TAGS.slice();
+  }
+  function randomLevel() {
+    if (currentMode === 'duel') return;
+    if (modeLevels[modeIndex] && modeLevels[modeIndex].intro) { finishIntro(); return; }
+    var tags = randomTags(), pool = [];
+    modeLevels.forEach(function (l, i) { if (i !== modeIndex && !l.daily && !l.draft && !l.intro && tags.indexOf(l.difficulty) !== -1 && isUnlocked(currentMode, modeLevels, i)) pool.push(i); });
+    if (!pool.length) { setStatus('No other open level is tagged ' + tags.join(' / ') + ' \u2014 tick more in the difficulty menu.', true); return; }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    logEvent('random_level', { mode: currentMode, tags: tags.length });
+    loadLevel(pick);
+  }
+  randomBtn.addEventListener('click', randomLevel);
+  var diffMenuEl = document.createElement('div');
+  diffMenuEl.className = 'diff-menu'; diffMenuEl.id = 'diffMenu'; diffMenuEl.hidden = true; diffMenuEl.setAttribute('role', 'menu'); diffMenuEl.setAttribute('aria-label', 'Difficulties for Random');
+  document.body.appendChild(diffMenuEl);
+  diffTag.setAttribute('role', 'button'); diffTag.setAttribute('tabindex', '0'); diffTag.setAttribute('aria-haspopup', 'menu'); diffTag.setAttribute('aria-expanded', 'false');
+  function renderDiffMenu() {
+    var on = randomTags();
+    diffMenuEl.innerHTML = '<div class="dm-title">Random picks from</div>';
+    RANDOM_TAGS.forEach(function (t) {
+      var n = modeLevels.filter(function (l) { return l.difficulty === t && !l.daily && !l.draft && !l.intro; }).length, ticked = on.indexOf(t) !== -1;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dm-opt' + (ticked ? ' on' : ''); b.setAttribute('data-tag', t); b.setAttribute('role', 'menuitemcheckbox'); b.setAttribute('aria-checked', ticked ? 'true' : 'false');
+      b.innerHTML = '<span class="dm-tick">' + (ticked ? '\u2713' : '') + '</span><span class="leveltag ' + t + '">' + t + '</span><small>' + n + '</small>';
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var now = randomTags(), at = now.indexOf(t);
+        if (at === -1) now.push(t); else if (now.length > 1) now.splice(at, 1); else return; // one always stays ticked
+        writeJSON('bb_random_tags', RANDOM_TAGS.filter(function (x) { return now.indexOf(x) !== -1; }));
+        renderDiffMenu();
+      });
+      diffMenuEl.appendChild(b);
+    });
+  }
+  function closeDiffMenu() { if (diffMenuEl.hidden) return; diffMenuEl.hidden = true; diffTag.setAttribute('aria-expanded', 'false'); }
+  function openDiffMenu() {
+    renderDiffMenu();
+    diffMenuEl.hidden = false; diffTag.setAttribute('aria-expanded', 'true');
+    var r = diffTag.getBoundingClientRect();
+    diffMenuEl.style.top = Math.round(r.bottom + 6) + 'px';
+    diffMenuEl.style.right = Math.max(8, Math.round(window.innerWidth - r.right)) + 'px';
+  }
+  diffTag.addEventListener('click', function (e) { e.stopPropagation(); if (diffMenuEl.hidden) openDiffMenu(); else closeDiffMenu(); });
+  diffTag.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); diffTag.click(); } else if (e.key === 'Escape') closeDiffMenu(); });
+  document.addEventListener('pointerdown', function (e) { if (!diffMenuEl.hidden && !diffMenuEl.contains(e.target) && e.target !== diffTag) closeDiffMenu(); }, true);
+  window.addEventListener('resize', closeDiffMenu);
   incSelectEl.addEventListener('change', function () {
     if (isOnline() && online.side === 'B') { guestSend({ t: 'inc', s: incSelectEl.value }); return; }
     setClockEntry(null, null, undefined, parseInt(incSelectEl.value, 10)); setPref('bb_duel_inc', incSelectEl.value);
@@ -8862,10 +9129,13 @@
       place: function (idx, top, left) { return placePiece(idx, top, left); },
       victory: function () { return { active: victory.active, canSkip: victory.canSkip, sent: victory.sent, got: victory.got, winner: victory.winner, actionsHidden: rActionsEl.hidden, pops: Array.prototype.map.call(emoteStageEl.querySelectorAll('.emote-pop'), function (p) { return { id: p.getAttribute('data-emote'), from: p.getAttribute('data-from') }; }) }; },
       settings: function () { return { tabs: settingsTabs.names(), active: settingsTabs.active() }; },
+      randomTags: function () { return randomTags(); },
       trayPieceAt: function (x, y) { var el = trayPieceAt(x, y); return el ? parseInt(el.getAttribute('data-piece-idx'), 10) : null; },
       state: function () { return { locked: locked, lockReason: lockReason, used: pieces.map(function (p) { return p.used; }) }; },
-      duel: function () { var g = duel.game; return g ? { phase: g.phase, turn: g.turn, starter: g.starter, drawn: g.drawn, pool: g.pool.length, refills: g.refills || 0, batchStart: g.batchStart || 0, clocks: g.clocks, winner: g.winner, loser: g.loser, reason: g.reason, moves: g.moves, opponent: duel.opponent, variant: duel.variant, levelIdx: g.levelIdx, solved: g.solved, presets: board.reduce(function (n, row) { return n + row.filter(function (c) { return c && c.preset; }).length; }, 0) } : null; },
+      duel: function () { var g = duel.game; return g ? { scoring: g.scoring || null, points: g.points || null, misses: g.misses || 0, shadows: g.shadows || null, timedOut: g.timedOut || null, phase: g.phase, turn: g.turn, starter: g.starter, drawn: g.drawn, pool: g.pool.length, refills: g.refills || 0, batchStart: g.batchStart || 0, clocks: g.clocks, winner: g.winner, loser: g.loser, reason: g.reason, moves: g.moves, opponent: duel.opponent, variant: duel.variant, levelIdx: g.levelIdx, solved: g.solved, presets: board.reduce(function (n, row) { return n + row.filter(function (c) { return c && c.preset; }).length; }, 0) } : null; },
       duelMoves: function () { return duel.game && duel.game.legalMoves ? duel.game.legalMoves() : []; },
+      // Every legal placement right now with its verdict under Points scoring: 'right' or 'wrong'.
+      puzzleMovesJudged: function () { var out = []; pieces.forEach(function (p, i) { if (p.used) return; for (var t = 0; t + p.matrix.length <= N; t++) for (var l = 0; l + p.matrix[0].length <= N; l++) if (fits(p.matrix, t, l)) out.push({ idx: i, top: t, left: l, v: puzzleVerdict(i, t, l) }); }); return out; },
       puzzleSafeMove: function () { var s = findSolution([], puzzleMode()); return s.moves && s.moves.length ? s.moves[0] : null; },
       // A legal move that leaves the puzzle unsolvable (for testing 'broke'); null if none exists.
       puzzleBadMove: function () {
